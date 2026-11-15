@@ -1,12 +1,14 @@
+import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { api } from './api'
+import { api, guildIcon } from './api'
+import { tintFor } from './tones'
 import { useGuild } from './useGuild'
 import { Ico } from './Icons'
 import type { IconName, Tone } from './Icons'
 import { Notice, Spinner } from './ui'
 import { fmt } from './levelMath'
 import { usePageMeta } from '../hooks/usePageMeta'
-import type { GuildSnapshot } from './types'
+import type { GuildSnapshot, LeaderboardRow } from './types'
 
 export function GuildGate({ children }: { children: (data: GuildSnapshot, h: ReturnType<typeof useGuild>) => React.ReactNode }) {
   const { guildId } = useParams()
@@ -82,6 +84,61 @@ function Setup({ data }: { data: GuildSnapshot }) {
   )
 }
 
+
+/** Top members this week, straight from the bot. Quiet failure: the rest of the overview still works. */
+function TopMembers({ data }: { data: GuildSnapshot }) {
+  const [rows, setRows] = useState<LeaderboardRow[] | null | 'error'>(null)
+  useEffect(() => {
+    let live = true
+    api.leaderboard(data.guild.id, 'weekly', 1).then((r) => live && setRows(r.rows.slice(0, 5))).catch(() => live && setRows('error'))
+    return () => { live = false }
+  }, [data.guild.id])
+  const top = Array.isArray(rows) && rows[0] ? rows[0].xp || 1 : 1
+  return (
+    <section className="dz-section" aria-label="Top members this week">
+      <div className="dz-section__head"><h2>Top members this week</h2>
+        <Link className="dz-rowlink" to={`/nook/dashboard/${data.guild.id}/leveling`}>See everyone</Link></div>
+      {rows === null && <Spinner />}
+      {rows === 'error' && <p className="dz-muted">Couldn’t load the leaderboard just now.</p>}
+      {Array.isArray(rows) && rows.length === 0 && <p className="dz-muted">Nobody has earned XP this week yet. It starts filling as soon as members chat.</p>}
+      {Array.isArray(rows) && rows.length > 0 && (
+        <ol className="dz-top">
+          {rows.map((r) => (
+            <li key={r.userId} className={r.rank === 1 ? 'is-first' : ''}>
+              <span className="dz-top__rank">{r.rank}</span>
+              <span className="dz-top__name">{r.username ?? 'Former member'}</span>
+              <span className="dz-top__lv">Level {r.level}</span>
+              <span className="dz-top__bar" aria-hidden="true"><i style={{ width: `${Math.max(6, Math.round((r.xp / top) * 100))}%` }} /></span>
+              <span className="dz-top__xp">{fmt(r.xp)} XP</span>
+            </li>
+          ))}
+        </ol>
+      )}
+    </section>
+  )
+}
+
+function Hero({ data }: { data: GuildSnapshot }) {
+  const l = data.leveling
+  const icon = guildIcon(data.guild.id, data.guild.icon)
+  const lb = l.leaderboard
+  return (
+    <section className="dz-banner">
+      {icon ? <img className="dz-banner__icon" src={icon} alt="" width="72" height="72" /> : <span className={`dz-banner__icon dz-arch ${tintFor(data.guild.id)}`} aria-hidden="true">{data.guild.name.slice(0, 1).toUpperCase()}</span>}
+      <div className="dz-banner__text">
+        <h1>{data.guild.name}</h1>
+        <p>{fmt(data.guild.memberCount)} members · Leveling is {l.enabled ? 'on' : 'off'}</p>
+      </div>
+      <div className="dz-banner__actions">
+        {lb.public && lb.slug
+          ? <a className="btn btn-primary btn-sm dz-btn-ico" href={`/nook/leaderboard/${lb.slug}`} target="_blank" rel="noreferrer">Public leaderboard<Ico name="arrowRight" size={16} /></a>
+          : <Link className="btn btn-ghost btn-sm" to={`/nook/dashboard/${data.guild.id}/leveling`}>Share your leaderboard</Link>}
+        <Link className="btn btn-primary btn-sm dz-btn-ico" to={`/nook/dashboard/${data.guild.id}/leveling`}>Open leveling<Ico name="arrowRight" size={16} /></Link>
+      </div>
+    </section>
+  )
+}
+
 export function DashboardGuild() {
   usePageMeta('/nook/dashboard')
   return (
@@ -90,32 +147,15 @@ export function DashboardGuild() {
         const l = data.leveling
         return (
           <>
-            <GuildHeader data={data} current="Overview" />
+            <Hero data={data} />
             <dl className="dz-figures">
               <div className="tone-amber"><dt>XP per message</dt><dd>{l.xpMin}–{l.xpMax}</dd></div>
               <div className="tone-pink"><dt>Role rewards</dt><dd>{l.rewards.length}</dd></div>
               <div className="tone-cyan"><dt>Ranked members</dt><dd>{fmt(data.ranked)}</dd></div>
             </dl>
-            <section className="dz-section">
-              <div className="dz-section__head"><h2>Modules</h2></div>
-              <ul className="dz-modrows">
-                <li>
-                  <span className="dz-arch tone-pink" aria-hidden="true"><Ico name="star" size={20} /></span>
-                  <div><h3>Leveling</h3><p>XP, ranks, leaderboards and role rewards.</p></div>
-                  <span className={`dz-badge ${l.enabled ? 'is-on' : ''}`}>{l.enabled ? 'On' : 'Off'}</span>
-                  <Link className="btn btn-primary btn-sm dz-btn-ico" to={`/nook/dashboard/${data.guild.id}/leveling`}>Open<Ico name="arrowRight" size={16} /></Link>
-                </li>
-                {([['Welcome and roles', 'door', 'Greet new members and give them roles.'], ['Logging', 'clock', 'See joins, edits and deletes in one place.'], ['Auto-moderation', 'shield', 'Filter spam, links and bad words.']] as const).map(([n, ic, d]) => (
-                  <li key={n} className="is-soon">
-                    <span className="dz-arch dz-arch--dim" aria-hidden="true"><Ico name={ic} size={20} /></span>
-                    <div><h3>{n}</h3><p>{d}</p></div>
-                    <span className="dz-badge">Soon</span>
-                  </li>
-                ))}
-              </ul>
-            </section>
+            <TopMembers data={data} />
             <Setup data={data} />
-            <p className="dz-muted dz-foot">Moderation, tickets, role panels and the media library are still managed with Nook’s commands in Discord.</p>
+            <p className="dz-muted dz-foot">Coming to the dashboard next: welcome messages, logging and auto-moderation. Moderation, tickets, role menus and the media library are managed with Nook’s commands in Discord for now.</p>
           </>
         )
       }}
