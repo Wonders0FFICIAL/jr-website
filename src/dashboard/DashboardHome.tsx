@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { DASHBOARD_CONFIGURED, api, guildIcon } from './api'
 import { Ico } from './Icons'
 import { useSession } from './session'
-import { useInvite, inviteFor } from './invite'
+import { useBotAvatar, useInvite, inviteFor } from './invite'
 import { Notice, Spinner } from './ui'
 import { PageHead } from './DashboardGuild'
 import { tintFor } from './tones'
@@ -13,6 +13,7 @@ export function DashboardHome() {
   usePageMeta('/nook/dashboard')
   const { state, reload } = useSession()
   const invite = useInvite()
+  const botAvatar = useBotAvatar()
   const [q, setQ] = useState('')
 
   if (!DASHBOARD_CONFIGURED) {
@@ -41,7 +42,7 @@ export function DashboardHome() {
             <li><Ico name="info" size={18} /><span>Read the <Link to="/nook/privacy" className="text-link">Nook privacy policy</Link>.</span></li>
           </ul>
         </div>
-        <div className="dz-doorway" aria-hidden="true"><span /></div>
+        <div className="dz-welcome__art" aria-hidden="true">{botAvatar ? <img src={botAvatar} alt="" width="256" height="256" /> : <span />}</div>
       </div>
     )
   }

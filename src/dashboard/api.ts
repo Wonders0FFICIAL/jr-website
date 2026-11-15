@@ -4,6 +4,8 @@ import type { PublicLeaderboardData, GuildSnapshot, Leaderboard, LadderResult, L
 export const API_URL: string = ((import.meta.env.VITE_NOOK_API_URL as string | undefined) ?? '').replace(/\/+$/, '')
 export const DASHBOARD_CONFIGURED = API_URL.length > 0
 
+export type BotConfig = { clientId: string; inviteUrl: string; avatarUrl: string | null }
+
 const TOKEN_KEY = 'nook.dashboard.token'
 
 export const tokenStore = {
@@ -62,7 +64,7 @@ const g = (id: string) => `/api/guilds/${encodeURIComponent(id)}`
 
 export const api = {
   loginUrl: () => `${API_URL}/auth/login`,
-  config: () => request<{ clientId: string; inviteUrl: string }>('GET', '/api/config'),
+  config: () => request<BotConfig>('GET', '/api/config'),
   me: () => request<Me>('GET', '/api/me'),
   logout: () => request<{ ok: true }>('POST', '/auth/logout', {}),
   guild: async (id: string) => {

@@ -1,26 +1,43 @@
 import { useEffect, useState } from 'react'
 import { DASHBOARD_CONFIGURED, api } from './api'
+import type { BotConfig } from './api'
 
-let cached: string | null | undefined
-let inflight: Promise<string | null> | null = null
+let cached: BotConfig | null | undefined
+let inflight: Promise<BotConfig | null> | null = null
 
-function load(): Promise<string | null> {
+function load(): Promise<BotConfig | null> {
   if (cached !== undefined) return Promise.resolve(cached)
   if (!DASHBOARD_CONFIGURED) return Promise.resolve(null)
-  inflight ??= api.config().then((c) => (cached = c.inviteUrl || null)).catch(() => null).finally(() => { inflight = null })
+  inflight ??= api
+    .config()
+    .then((config) => (cached = config))
+    .catch(() => null)
+    .finally(() => {
+      inflight = null
+    })
   return inflight
 }
 
-/** The "Add to Discord" link, from the bot. null until loaded, or if the bot can't be reached. */
-export function useInvite(): string | null {
-  const [url, setUrl] = useState<string | null>(cached ?? null)
+export function useBotConfig(): BotConfig | null {
+  const [config, setConfig] = useState<BotConfig | null>(cached ?? null)
   useEffect(() => {
     let live = true
-    load().then((u) => live && setUrl(u))
-    return () => { live = false }
+    load().then((value) => {
+      if (live) setConfig(value)
+    })
+    return () => {
+      live = false
+    }
   }, [])
-  return url
+  return config
 }
 
-/** Invite link that preselects a server. */
+export function useInvite(): string | null {
+  return useBotConfig()?.inviteUrl || null
+}
+
+export function useBotAvatar(): string | null {
+  return useBotConfig()?.avatarUrl || null
+}
+
 export const inviteFor = (invite: string, guildId: string) => `${invite}&guild_id=${guildId}&disable_guild_select=true`
