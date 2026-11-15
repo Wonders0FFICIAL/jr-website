@@ -80,13 +80,20 @@ export type XpResult = {
   problems?: string[]
 }
 
+export type WarningRow = { caseId: string; userId: string; username: string | null; moderator: string | null; reason: string; createdAt: string }
 export type ModerationData = {
   total: number
   warnedMembers: number
-  recent: { caseId: string; userId: string; username: string | null; moderator: string | null; reason: string; createdAt: string }[]
+  byDay: { date: string; count: number }[]
+  recent: WarningRow[]
   top: { userId: string; username: string | null; count: number }[]
 }
+export type WarningsPage = { total: number; page: number; pageSize: number; rows: WarningRow[] }
+export type TicketRow = { channelId: string; type: string; userId: string; username: string | null; status: string; createdAt: string; closedAt: string | null; channelName: string | null }
 export type TicketsData = {
   stats: { open: number; closed: number; total: number }
-  recent: { channelId: string; type: string; userId: string; username: string | null; status: string; createdAt: string }[]
+  byType: { type: string; count: number }[]
+  types: string[]
+  recent: Omit<TicketRow, 'closedAt' | 'channelName'>[]
 }
+export type TicketsPage = { total: number; page: number; pageSize: number; rows: TicketRow[] }

@@ -381,3 +381,75 @@ a.dz-modcard:hover { border-color: var(--tc); }
 .dz-modcard__foot .dz-stat__value { font-size: 2rem; }
 .dz p { text-wrap: pretty; }
 .dz h1, .dz h2, .dz h3 { text-wrap: balance; }
+
+/* ---------- theme switch ---------- */
+.dz-theme { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg-2); }
+.dz-rail .dz-theme { align-self: flex-start; margin: 0 6px; }
+.dz-theme button { display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px 5px 8px; border: 0; border-radius: 999px; background: none; color: var(--muted); font: 600 0.82rem var(--body); cursor: pointer; }
+.dz-theme button:hover { color: var(--text); }
+.dz-theme button.is-on { background: var(--surface-2); color: var(--text); }
+.dz-theme__sw { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgb(255 255 255 / 0.25); }
+.dz-theme__sw--lounge { background: linear-gradient(135deg, #251e54 50%, #ffb454 50%); }
+.dz-theme__sw--pro { background: linear-gradient(135deg, #121215 50%, #5b9bff 50%); }
+.dz-top__spacer { flex: 1; }
+@media (max-width: 900px) { .dz-rail .dz-theme { display: none; } }
+
+/* ---------- Pro theme: near-black neutrals, tighter corners, a different accent per feature ---------- */
+.dz[data-theme='pro'] {
+  --bg: #0a0a0c; --rail: #070708; --surface: #111114; --surface-2: #19191d; --bg-2: #0d0d10;
+  --line: #212126; --line-2: #31313a;
+  --text: #ececf1; --muted: #a2a2ad; --dim: #71717c;
+  --lamp: #5b9bff; --lamp-ink: #06101f; --nook: #5b9bff;
+  --brand: #5b9bff; --brand-soft: #5b9bff; --brand-line: rgb(91 155 255 / 0.4); --brand-line-strong: rgb(91 155 255 / 0.6);
+  --lavender: #a2a2ad;
+  --ok: #4ade80; --warn: #fbbf24; --bad: #f87171;
+  --tc: #5b9bff; --tg: 91 155 255;
+  --head: 'Figtree Variable', system-ui, sans-serif;
+  --r: 10px;
+}
+.dz[data-theme='pro'] .tone-violet { --tc: #7aa7ff; --tg: 122 167 255; }
+.dz[data-theme='pro'] .tone-pink   { --tc: #b79cff; --tg: 183 156 255; }
+.dz[data-theme='pro'] .tone-rose   { --tc: #ff7b7b; --tg: 255 123 123; }
+.dz[data-theme='pro'] .tone-cyan   { --tc: #36d4c0; --tg: 54 212 192; }
+.dz[data-theme='pro'] .tone-amber  { --tc: #fbbf24; --tg: 251 191 36; }
+.dz[data-theme='pro'] .tone-green  { --tc: #4ade80; --tg: 74 222 128; }
+.dz[data-theme='pro'] .tone-sky    { --tc: #38bdf8; --tg: 56 189 248; }
+.dz[data-theme='pro'] h1, .dz[data-theme='pro'] h2, .dz[data-theme='pro'] h3 { letter-spacing: -0.015em; font-weight: 650; }
+.dz[data-theme='pro'] .dz-brand { font-weight: 700; }
+.dz[data-theme='pro'] .dz-pagehead, .dz[data-theme='pro'] .dz-banner { border-radius: 12px; }
+.dz[data-theme='pro'] .dz-card, .dz[data-theme='pro'] .dz-panel, .dz[data-theme='pro'] .dz-figures div, .dz[data-theme='pro'] .dz-serverlist li { border-radius: 10px; }
+.dz[data-theme='pro'] .dz-switch-server, .dz[data-theme='pro'] .dz-rail__add, .dz[data-theme='pro'] .dz-picker, .dz[data-theme='pro'] .dz-member, .dz[data-theme='pro'] .dz-presets button, .dz[data-theme='pro'] .dz-rewards li, .dz[data-theme='pro'] .dz-ladder { border-radius: 8px; }
+.dz[data-theme='pro'] .dz-nav__link { border-radius: 7px; }
+.dz[data-theme='pro'] .dz-input, .dz[data-theme='pro'] .dz-select, .dz[data-theme='pro'] .dz-text, .dz[data-theme='pro'] .dz-textarea, .dz[data-theme='pro'] .dz-search { border-radius: 8px; }
+.dz[data-theme='pro'] .btn { border-radius: 8px; }
+.dz[data-theme='pro'] .dz-tabs button, .dz[data-theme='pro'] .dz-seg, .dz[data-theme='pro'] .dz-seg button { border-radius: 8px; }
+.dz[data-theme='pro'] .dz-headtile, .dz[data-theme='pro'] .dz-stat__ico, .dz[data-theme='pro'] .dz-banner__icon { border-radius: 10px; }
+.dz[data-theme='pro'] .dz-top__rank { border-radius: 6px; }
+.dz[data-theme='pro'] .dz-top li.is-first { background: var(--surface-2); }
+.dz[data-theme='pro'] .dz-doorway, .dz[data-theme='pro'] .dz-welcome__art img { border-radius: 22%; }
+
+/* ---------- lists with filters (moderation, tickets) ---------- */
+.dz-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 14px; }
+.dz-toolbar__search { flex: 1 1 260px; max-width: 420px; }
+.dz-filterchip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 8px 6px 14px; border: 1px solid rgb(var(--tg) / 0.5); border-radius: 999px; background: rgb(var(--tg) / 0.14); color: var(--text); font: 700 0.88rem var(--body); cursor: pointer; }
+.dz-filterchip:hover { background: rgb(var(--tg) / 0.24); }
+.dz-pillbtn { display: inline-flex; align-items: center; gap: 8px; padding: 3px 12px; border: 1px solid transparent; border-radius: 999px; background: rgb(var(--tg) / 0.16); color: var(--tc); font: 800 0.8rem var(--body); cursor: pointer; }
+.dz-pillbtn:hover, .dz-pillbtn.is-on { border-color: var(--tc); }
+.dz-pillbtn b { color: var(--text); font-weight: 700; }
+.dz-namebtn { padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 700; cursor: pointer; text-align: left; }
+.dz-namebtn:hover { text-decoration: underline; text-decoration-color: var(--tc); text-underline-offset: 3px; }
+.dz-list--act li { grid-template-columns: auto minmax(0, 1fr) auto auto; }
+.dz-confirm { display: inline-flex; gap: 8px; }
+.dz-empty-pad { padding: 18px 0 6px; }
+.dz-pager { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
+.dz-pager__btns { display: inline-flex; gap: 8px; }
+.dz-pager--solo { margin-top: 12px; }
+.dz-bytype { margin-bottom: var(--gap); }
+.dz-bytype h2 { margin-bottom: 12px; font-size: 1.1rem; }
+.dz-bytype ul { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.dz-bars { margin: 0; }
+.dz-bars svg { display: block; width: 100%; height: auto; max-height: 150px; }
+.dz-bars rect { fill: rgb(255 255 255 / 0.08); }
+.dz-bars rect.is-on { fill: var(--tc); }
+.dz-bars figcaption { display: flex; justify-content: space-between; margin-top: 8px; color: var(--dim); font-size: 0.82rem; }
+@media (max-width: 720px) { .dz-list--act li { grid-template-columns: auto minmax(0, 1fr); } .dz-list--act li > :nth-child(n+3) { grid-column: 2; justify-self: start; } }

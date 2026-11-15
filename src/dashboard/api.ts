@@ -1,4 +1,4 @@
-import type { PublicLeaderboardData, GuildSnapshot, Leaderboard, LadderResult, LevelingConfig, MemberInfo, Me, Period, XpResult, ModerationData, TicketsData } from './types'
+import type { PublicLeaderboardData, GuildSnapshot, Leaderboard, LadderResult, LevelingConfig, MemberInfo, Me, Period, XpResult, ModerationData, TicketsData, WarningsPage, TicketsPage } from './types'
 
 /** Public URL of the bot's dashboard API (set VITE_NOOK_API_URL in Vercel). No trailing slash. */
 export const API_URL: string = ((import.meta.env.VITE_NOOK_API_URL as string | undefined) ?? '').replace(/\/+$/, '')
@@ -79,6 +79,12 @@ export const api = {
   applyLadder: (id: string) => request<LadderResult>('POST', `${g(id)}/leveling/ladder`, {}),
   moderation: (id: string) => request<ModerationData>('GET', `${g(id)}/moderation`),
   tickets: (id: string) => request<TicketsData>('GET', `${g(id)}/tickets`),
+  warnings: (id: string, o: { page: number; q: string; userId?: string }) =>
+    request<WarningsPage>('GET', `${g(id)}/moderation/warnings?page=${o.page}&q=${encodeURIComponent(o.q)}${o.userId ? `&userId=${encodeURIComponent(o.userId)}` : ''}`),
+  removeWarning: (id: string, caseId: string) =>
+    request<{ ok: true; caseId: string; total: number }>('DELETE', `${g(id)}/moderation/warnings/${encodeURIComponent(caseId)}`),
+  ticketList: (id: string, o: { page: number; q: string; status: string; type: string }) =>
+    request<TicketsPage>('GET', `${g(id)}/tickets/list?page=${o.page}&status=${o.status}&q=${encodeURIComponent(o.q)}${o.type ? `&type=${encodeURIComponent(o.type)}` : ''}`),
   publicLeaderboard: (key: string, period: Period, page: number) =>
     request<PublicLeaderboardData>('GET', `/api/public/leaderboard/${encodeURIComponent(key)}?period=${period}&page=${page}`),
   adjustXp: (id: string, body: { userId: string; mode: 'add' | 'remove' | 'set' | 'reset'; amount?: number }) =>

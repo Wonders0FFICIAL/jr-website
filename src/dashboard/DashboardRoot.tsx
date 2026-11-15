@@ -5,6 +5,8 @@ import { tintFor } from './tones'
 import type { IconName } from './Icons'
 import { useSession } from './session'
 import { useInvite } from './invite'
+import { useTheme } from './theme'
+import { ThemeSwitch } from './ThemeSwitch'
 import '@fontsource-variable/bricolage-grotesque'
 import '@fontsource-variable/figtree'
 import './dashboard.css'
@@ -24,6 +26,7 @@ function Brand() {
 export function DashboardRoot() {
   const { state, logout } = useSession()
   const invite = useInvite()
+  const [theme] = useTheme()
   const m = useMatch('/nook/dashboard/:guildId/*')
   const gid = m?.params.guildId && m.params.guildId !== 'callback' ? m.params.guildId : null
   const me = state.status === 'in' ? state.me : null
@@ -43,7 +46,7 @@ export function DashboardRoot() {
     const base = `/nook/dashboard/${guild.id}`
     const cls = ({ isActive }: { isActive: boolean }) => `dz-nav__link ${isActive ? 'is-on' : ''}`
     return (
-      <div className="dz dz--rail">
+      <div className="dz dz--rail" data-theme={theme}>
         <aside className="dz-rail">
           <Brand />
           <Link to="/nook/dashboard" className="dz-switch-server" title="Switch server">
@@ -65,6 +68,7 @@ export function DashboardRoot() {
               <a className="btn btn-discord btn-sm dz-btn-ico" href={invite} target="_blank" rel="noopener noreferrer"><Ico name="plus" size={16} />Add to Discord</a>
             </div>
           )}
+          <ThemeSwitch />
           {user}
         </aside>
         <div className="dz-body"><Outlet /></div>
@@ -73,8 +77,8 @@ export function DashboardRoot() {
   }
 
   return (
-    <div className="dz dz--top">
-      <header className="dz-top"><Brand />{invite && me ? <a className="btn btn-discord btn-sm dz-btn-ico" href={invite} target="_blank" rel="noopener noreferrer"><Ico name="plus" size={16} />Add to Discord</a> : null}{user}</header>
+    <div className="dz dz--top" data-theme={theme}>
+      <header className="dz-top"><Brand /><span className="dz-top__spacer" /><ThemeSwitch />{invite && me ? <a className="btn btn-discord btn-sm dz-btn-ico" href={invite} target="_blank" rel="noopener noreferrer"><Ico name="plus" size={16} />Add to Discord</a> : null}{user}</header>
       <div className="dz-body"><Outlet /></div>
     </div>
   )
