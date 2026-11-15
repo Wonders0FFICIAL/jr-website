@@ -44,6 +44,7 @@ export function Nook() {
       <section className="nk-hero">
         <div className="container nk-hero__grid">
           <div className="nk-hero__copy">
+            <img className="nk-logo" src="/brand/nook-logo.png" alt="Nook" width="64" height="64" />
             <p className="nk-tag"><span aria-hidden="true" />Nook is live</p>
             <h1>Give your server a reason to come back.</h1>
             <p className="nk-lead">

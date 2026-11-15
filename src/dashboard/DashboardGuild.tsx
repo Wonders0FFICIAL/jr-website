@@ -146,14 +146,9 @@ function Hero({ data }: { data: GuildSnapshot }) {
 function ModCard({ to, tone, icon, title, blurb, big, small }: { to: string; tone: string; icon: IconName; title: string; blurb: string; big: React.ReactNode; small: string }) {
   return (
     <Link to={to} className={`dz-card dz-modcard dz-span-4 ${tone}`}>
-      <div>
-        <span className="dz-stat__ico"><Ico name={icon} size={20} /></span>
-      </div>
-      <div>
-        <h3>{title}</h3>
-        <p>{blurb}</p>
-      </div>
-      <div className="dz-modcard__foot"><span><b className="dz-stat__value" style={{ fontSize: '1.9rem' }}>{big}</b> <span className="dz-stat__sub">{small}</span></span><Ico name="arrowRight" size={18} /></div>
+      <div className="dz-modcard__top"><span className="dz-stat__ico"><Ico name={icon} size={20} /></span><Ico name="arrowRight" size={18} /></div>
+      <div className="dz-modcard__text"><h3>{title}</h3><p>{blurb}</p></div>
+      <div className="dz-modcard__foot"><b className="dz-stat__value">{big}</b><span className="dz-stat__sub">{small}</span></div>
     </Link>
   )
 }

@@ -156,11 +156,11 @@
 .dz-stat dt, .dz-stat__label { color: var(--muted); font-size: 0.92rem; }
 .dz-stat dd, .dz-stat__value { margin: 2px 0 0; font: 800 2.4rem/1 var(--head); letter-spacing: -0.03em; color: var(--text); font-variant-numeric: tabular-nums; }
 .dz-stat__sub { color: var(--dim); font-size: 0.85rem; }
-.dz-modcard { display: grid; gap: 14px; align-content: space-between; min-height: 190px; color: inherit; text-decoration: none; transition: border-color 0.15s; }
+.dz-modcard { display: flex; flex-direction: column; gap: 16px; min-height: 196px; color: inherit; text-decoration: none; transition: border-color 0.15s; }
 a.dz-modcard:hover { border-color: var(--tc); }
 .dz-modcard h3 { font-size: 1.25rem; }
 .dz-modcard p { margin-top: 4px; color: var(--muted); font-size: 0.95rem; }
-.dz-modcard__foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; color: var(--tc); font-weight: 700; }
+.dz-modcard__foot { display: flex; align-items: baseline; gap: 8px; }
 .dz-badge { padding: 3px 12px; border: 1px solid var(--line-2); border-radius: 999px; background: transparent; color: var(--muted); font-size: 0.8rem; font-weight: 700; }
 .dz-badge.is-on { border-color: rgb(110 231 160 / 0.5); background: rgb(110 231 160 / 0.12); color: var(--ok); }
 .dz-top { list-style: none; margin: 0; padding: 0; }
@@ -373,4 +373,11 @@ a.dz-modcard:hover { border-color: var(--tc); }
 .dz-hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
 .dz-setup { grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 16px; }
-.dz-modcard { grid-template-rows: auto 1fr auto; }
+
+/* ---------- overview card layout + text rhythm ---------- */
+.dz-modcard__top { display: flex; align-items: center; justify-content: space-between; color: var(--dim); }
+.dz-modcard:hover .dz-modcard__top { color: var(--tc); }
+.dz-modcard__text { flex: 1; }
+.dz-modcard__foot .dz-stat__value { font-size: 2rem; }
+.dz p { text-wrap: pretty; }
+.dz h1, .dz h2, .dz h3 { text-wrap: balance; }
