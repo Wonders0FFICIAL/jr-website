@@ -4,10 +4,12 @@ import { Ico } from './Icons'
 import { tintFor } from './tones'
 import type { IconName } from './Icons'
 import { useSession } from './session'
-import '@fontsource-variable/fraunces'
+import { useInvite } from './invite'
+import '@fontsource-variable/bricolage-grotesque'
+import '@fontsource-variable/figtree'
 import './dashboard.css'
 
-const SOON: [string, IconName][] = [['Welcome and roles', 'door'], ['Logging', 'clock'], ['Auto-moderation', 'shield']]
+const SOON: [string, IconName][] = [['Welcome messages', 'door'], ['Logging', 'clock'], ['Role menus', 'users']]
 
 function Brand() {
   return (
@@ -21,6 +23,7 @@ function Brand() {
 /** Wraps every /nook/dashboard page. Server pages get a side rail; the rest get a slim top bar. */
 export function DashboardRoot() {
   const { state, logout } = useSession()
+  const invite = useInvite()
   const m = useMatch('/nook/dashboard/:guildId/*')
   const gid = m?.params.guildId && m.params.guildId !== 'callback' ? m.params.guildId : null
   const me = state.status === 'in' ? state.me : null
@@ -51,9 +54,17 @@ export function DashboardRoot() {
           <nav className="dz-nav" aria-label="Server sections">
             <NavLink end to={base} className={(a) => `${cls(a)} tone-violet`}><Ico name="layers" size={18} />Overview</NavLink>
             <NavLink to={`${base}/leveling`} className={(a) => `${cls(a)} tone-pink`}><Ico name="star" size={18} />Leveling</NavLink>
+            <NavLink to={`${base}/moderation`} className={(a) => `${cls(a)} tone-rose`}><Ico name="shield" size={18} />Moderation</NavLink>
+            <NavLink to={`${base}/tickets`} className={(a) => `${cls(a)} tone-cyan`}><Ico name="forum" size={18} />Tickets</NavLink>
             <p className="dz-nav__label">Coming soon</p>
             {SOON.map(([n, ic]) => <span key={n} className="dz-nav__link is-soon" aria-disabled="true"><Ico name={ic} size={18} />{n}</span>)}
           </nav>
+          {invite && (
+            <div className="dz-rail__add">
+              <p>Got another server? Bring Nook along.</p>
+              <a className="btn btn-discord btn-sm dz-btn-ico" href={invite} target="_blank" rel="noopener noreferrer"><Ico name="plus" size={16} />Add to Discord</a>
+            </div>
+          )}
           {user}
         </aside>
         <div className="dz-body"><Outlet /></div>
@@ -63,7 +74,7 @@ export function DashboardRoot() {
 
   return (
     <div className="dz dz--top">
-      <header className="dz-top"><Brand />{user}</header>
+      <header className="dz-top"><Brand />{invite && me ? <a className="btn btn-discord btn-sm dz-btn-ico" href={invite} target="_blank" rel="noopener noreferrer"><Ico name="plus" size={16} />Add to Discord</a> : null}{user}</header>
       <div className="dz-body"><Outlet /></div>
     </div>
   )

@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { DASHBOARD_CONFIGURED, api, guildIcon } from './api'
 import { Ico } from './Icons'
 import { useSession } from './session'
+import { useInvite, inviteFor } from './invite'
 import { Notice, Spinner } from './ui'
 import { PageHead } from './DashboardGuild'
 import { tintFor } from './tones'
@@ -11,13 +12,8 @@ import { usePageMeta } from '../hooks/usePageMeta'
 export function DashboardHome() {
   usePageMeta('/nook/dashboard')
   const { state, reload } = useSession()
-  const [invite, setInvite] = useState<string | null>(null)
+  const invite = useInvite()
   const [q, setQ] = useState('')
-
-  useEffect(() => {
-    if (state.status !== 'in') return
-    api.config().then((c) => setInvite(c.inviteUrl)).catch(() => setInvite(null))
-  }, [state.status])
 
   if (!DASHBOARD_CONFIGURED) {
     return (
@@ -35,7 +31,10 @@ export function DashboardHome() {
           <h1>Run Nook from your browser.</h1>
           <p>Log in with Discord to change leveling, announcements and role rewards for any server you manage. No commands needed.</p>
           {state.error && <Notice kind="err">{state.error}</Notice>}
-          <a className="btn btn-primary btn-lg dz-btn-ico" href={api.loginUrl()}>Log in with Discord</a>
+          <div className="dz-hero-actions">
+            <a className="btn btn-primary btn-lg dz-btn-ico" href={api.loginUrl()}>Log in with Discord</a>
+            {invite && <a className="btn btn-discord btn-lg dz-btn-ico" href={invite} target="_blank" rel="noopener noreferrer"><Ico name="plus" size={18} />Add to Discord</a>}
+          </div>
           <ul className="dz-facts">
             <li><Ico name="lock" size={18} /><span>Nook reads your name and server list, then discards your Discord login token.</span></li>
             <li><Ico name="shield" size={18} /><span>You can only change servers where you have <strong>Manage Server</strong>.</span></li>
@@ -70,7 +69,7 @@ export function DashboardHome() {
               {g.botIn ? (
                 <Link className="btn btn-primary btn-sm" to={`/nook/dashboard/${g.id}`}>Open</Link>
               ) : (
-                <a className={`btn btn-ghost btn-sm dz-btn-ico ${invite ? '' : 'is-disabled'}`} href={invite ? `${invite}&guild_id=${g.id}&disable_guild_select=true` : undefined} aria-disabled={!invite} target="_blank" rel="noopener noreferrer">
+                <a className={`btn btn-ghost btn-sm dz-btn-ico ${invite ? '' : 'is-disabled'}`} href={invite ? inviteFor(invite, g.id) : undefined} aria-disabled={!invite} target="_blank" rel="noopener noreferrer">
                   <Ico name="plus" size={15} />Add Nook
                 </a>
               )}

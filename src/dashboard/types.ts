@@ -79,3 +79,14 @@ export type XpResult = {
   removedRoles?: string[]
   problems?: string[]
 }
+
+export type ModerationData = {
+  total: number
+  warnedMembers: number
+  recent: { caseId: string; userId: string; username: string | null; moderator: string | null; reason: string; createdAt: string }[]
+  top: { userId: string; username: string | null; count: number }[]
+}
+export type TicketsData = {
+  stats: { open: number; closed: number; total: number }
+  recent: { channelId: string; type: string; userId: string; username: string | null; status: string; createdAt: string }[]
+}

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ApiError, DASHBOARD_CONFIGURED, api } from './api'
 import { Ico } from './Icons'
+import { useInvite } from './invite'
 import { fmt } from './levelMath'
 import { Notice, Segmented, Spinner } from './ui'
 import { usePageMeta } from '../hooks/usePageMeta'
@@ -48,9 +49,8 @@ export function PublicLeaderboard() {
   const [data, setData] = useState<PublicLeaderboardData | null>(null)
   const [err, setErr] = useState<ApiError | null>(null)
   const [loading, setLoading] = useState(true)
-  const [invite, setInvite] = useState<string | null>(null)
+  const invite = useInvite()
 
-  useEffect(() => { api.config().then((c) => setInvite(c.inviteUrl)).catch(() => setInvite(null)) }, [])
   useEffect(() => {
     if (!DASHBOARD_CONFIGURED) return
     let live = true

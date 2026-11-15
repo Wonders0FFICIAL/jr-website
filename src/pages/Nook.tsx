@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import { Reveal } from '../components/Reveal'
 import { usePageMeta } from '../hooks/usePageMeta'
+import { useInvite } from '../dashboard/invite'
 import './Nook.css'
 
 /** Invented members: the card is a sample, not a real server. Titles are Nook's real rank titles. */
@@ -36,6 +37,8 @@ const ALSO = [
 
 export function Nook() {
   usePageMeta('/nook')
+  const invite = useInvite()
+  const add = invite ? <a className="nk-btn nk-btn--discord" href={invite} target="_blank" rel="noopener noreferrer">Add to Discord</a> : null
   return (
     <div className="nk">
       <section className="nk-hero">
@@ -48,7 +51,8 @@ export function Nook() {
               that stays out of your way.
             </p>
             <div className="nk-actions">
-              <Link className="nk-btn" to="/nook/dashboard">Open the dashboard</Link>
+              {add}
+              <Link className={add ? 'nk-btn nk-btn--ghost' : 'nk-btn'} to="/nook/dashboard">Open the dashboard</Link>
               <a className="nk-link" href="#ranks">See the ranks</a>
             </div>
           </div>
@@ -137,7 +141,8 @@ export function Nook() {
           <h2>Set it up in a few minutes.</h2>
           <p>Sign in with Discord, pick a server and start tuning levels.</p>
           <div className="nk-actions">
-            <Link className="nk-btn" to="/nook/dashboard">Open the dashboard</Link>
+            {add}
+            <Link className={add ? 'nk-btn nk-btn--ghost' : 'nk-btn'} to="/nook/dashboard">Open the dashboard</Link>
             <Link className="nk-link" to="/nook/privacy">Privacy</Link>
             <Link className="nk-link" to="/nook/terms">Terms</Link>
           </div>

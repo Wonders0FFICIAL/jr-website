@@ -87,3 +87,8 @@
   .nk-also { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 520px) { .nk-also { grid-template-columns: 1fr; } }
+
+.nk-btn--discord { background: #5865f2; color: #fff; box-shadow: 0 8px 22px -8px rgb(88 101 242 / .8); }
+.nk-btn--discord:hover { background: #6b78ff; }
+.nk-btn--ghost { background: transparent; color: #f3e9ff; border: 1px solid #6a4a82; }
+.nk-btn--ghost:hover { background: rgb(255 255 255 / .08); border-color: var(--amber); }
