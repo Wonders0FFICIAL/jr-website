@@ -4,7 +4,7 @@ import { Ico } from './Icons'
 import { tintFor } from './tones'
 import type { IconName } from './Icons'
 import { useSession } from './session'
-import { useBotAvatar, useInvite } from './invite'
+import { useInvite } from './invite'
 import '@fontsource-variable/bricolage-grotesque'
 import '@fontsource-variable/figtree'
 import './dashboard.css'
@@ -12,10 +12,9 @@ import './dashboard.css'
 const SOON: [string, IconName][] = [['Welcome messages', 'door'], ['Logging', 'clock'], ['Role menus', 'users']]
 
 function Brand() {
-  const avatar = useBotAvatar()
   return (
     <Link to="/nook/dashboard" className="dz-brand">
-      {avatar ? <img className="dz-brand__mark" src={avatar} alt="" width="32" height="32" /> : <span className="dz-brand__mark" aria-hidden="true" />}
+      <img className="dz-brand__mark" src="/brand/nook-logo.png" alt="" width="32" height="32" />
       <span>Nook</span>
     </Link>
   )
