@@ -3,12 +3,10 @@ import { Link, useParams } from 'react-router-dom'
 import { ApiError, DASHBOARD_CONFIGURED, api } from './api'
 import { Ico } from './Icons'
 import { useInvite } from './invite'
-import { useTheme } from './theme'
 import { fmt } from './levelMath'
 import { Notice, Segmented, Spinner } from './ui'
 import { usePageMeta } from '../hooks/usePageMeta'
 import type { Period, PublicLeaderboardData, PublicRow } from './types'
-import '@fontsource-variable/fraunces'
 import './dashboard.css'
 import './leaderboard.css'
 
@@ -51,7 +49,6 @@ export function PublicLeaderboard() {
   const [err, setErr] = useState<ApiError | null>(null)
   const [loading, setLoading] = useState(true)
   const invite = useInvite()
-  const [theme] = useTheme()
 
   useEffect(() => {
     if (!DASHBOARD_CONFIGURED) return
@@ -68,9 +65,9 @@ export function PublicLeaderboard() {
   const rest = data ? (page === 0 ? data.rows.slice(3) : data.rows) : []
 
   return (
-    <div className="dz lb" data-theme={theme}>
+    <div className="dz lb">
       <header className="dz-top">
-        <Link to="/nook/dashboard" className="dz-brand"><span className="dz-brand__mark" aria-hidden="true" /><span>Nook</span></Link>
+        <Link to="/nook/dashboard" className="dz-brand"><img className="dz-brand__mark" src="/brand/nook-logo.png" alt="" width="32" height="32" /><span>Nook</span></Link>
         {invite && <a className="btn btn-ghost btn-sm dz-btn-ico" href={invite} target="_blank" rel="noopener noreferrer"><Ico name="plus" size={15} />Add Nook</a>}
       </header>
 

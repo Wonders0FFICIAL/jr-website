@@ -1,19 +1,18 @@
-/* Nook dashboard — "night lounge".
-   Flat indigo surfaces, one warm lamp colour for primary actions, and one accent colour per area
-   used only on icons, numbers and the active nav item. No gradients, glows or drop shadows. */
+/* Nook dashboard. Near-black neutrals, flat surfaces, a blue primary action, and one accent colour per
+   feature (leveling violet, moderation red, tickets teal, XP amber). No gradients, glows or drop shadows. */
 .dz {
-  --bg: #130f2e; --rail: #0e0a22; --surface: #1a1540; --surface-2: #251e54; --bg-2: #150f33;
-  --line: #2b2462; --line-2: #3d3580;
-  --text: #f4f1ff; --muted: #b9b4e0; --dim: #8a85bd;
-  --lamp: #ffb454; --lamp-ink: #1d1236; --nook: #ffb454;
-  --brand: #ffb454; --brand-soft: #ffb454; --brand-line: rgb(255 180 84 / 0.4); --brand-line-strong: rgb(255 180 84 / 0.6);
-  --lavender: #b7a8ff;
-  --ok: #7fd6a4; --warn: #ffb454; --bad: #ff8f8f;
-  --tc: var(--lavender); --tg: 183 168 255;
-  --head: 'Bricolage Grotesque Variable', 'Figtree Variable', system-ui, sans-serif;
+  --bg: #0a0a0c; --rail: #070708; --surface: #111114; --surface-2: #19191d; --bg-2: #0d0d10;
+  --line: #212126; --line-2: #31313a;
+  --text: #ececf1; --muted: #a2a2ad; --dim: #71717c;
+  --lamp: #5b9bff; --lamp-ink: #06101f; --nook: #5b9bff;
+  --brand: #5b9bff; --brand-soft: #5b9bff; --brand-line: rgb(91 155 255 / 0.4); --brand-line-strong: rgb(91 155 255 / 0.6);
+  --lavender: #a2a2ad;
+  --ok: #4ade80; --warn: #fbbf24; --bad: #f87171;
+  --tc: #5b9bff; --tg: 91 155 255;
+  --head: 'Figtree Variable', system-ui, sans-serif;
   --serif: var(--head);
   --body: 'Figtree Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --rail-w: 260px; --r: 16px; --gap: 20px; --pad: 24px;
+  --rail-w: 260px; --r: 10px; --gap: 20px; --pad: 24px;
   min-height: 100vh; color: var(--text); font-family: var(--body); font-size: 16px; line-height: 1.5;
   background: var(--bg);
 }
@@ -356,8 +355,6 @@ a.dz-modcard:hover { border-color: var(--tc); }
 
 /* ---------- colour system: one colour per area ---------- */
 /* one accent for every area; amber is reserved for primary actions and progress */
-.tone-violet, .tone-pink, .tone-rose, .tone-cyan, .tone-green, .tone-sky { --tc: var(--lavender); --tg: 183 168 255; }
-.tone-amber { --tc: var(--lamp); --tg: 255 180 84; }
 
 .dz-notice > svg { color: var(--tc); }
 .dz-notice.is-warn > svg { color: var(--warn); }
@@ -382,51 +379,28 @@ a.dz-modcard:hover { border-color: var(--tc); }
 .dz p { text-wrap: pretty; }
 .dz h1, .dz h2, .dz h3 { text-wrap: balance; }
 
-/* ---------- theme switch ---------- */
-.dz-theme { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg-2); }
-.dz-rail .dz-theme { align-self: flex-start; margin: 0 6px; }
-.dz-theme button { display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px 5px 8px; border: 0; border-radius: 999px; background: none; color: var(--muted); font: 600 0.82rem var(--body); cursor: pointer; }
-.dz-theme button:hover { color: var(--text); }
-.dz-theme button.is-on { background: var(--surface-2); color: var(--text); }
-.dz-theme__sw { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgb(255 255 255 / 0.25); }
-.dz-theme__sw--lounge { background: linear-gradient(135deg, #251e54 50%, #ffb454 50%); }
-.dz-theme__sw--pro { background: linear-gradient(135deg, #121215 50%, #5b9bff 50%); }
-.dz-top__spacer { flex: 1; }
-@media (max-width: 900px) { .dz-rail .dz-theme { display: none; } }
+/* ---------- tone colours (one accent per feature) and corner radii ---------- */
+.tone-violet { --tc: #7aa7ff; --tg: 122 167 255; }
+.tone-pink   { --tc: #b79cff; --tg: 183 156 255; }
+.tone-rose   { --tc: #ff7b7b; --tg: 255 123 123; }
+.tone-cyan   { --tc: #36d4c0; --tg: 54 212 192; }
+.tone-amber  { --tc: #fbbf24; --tg: 251 191 36; }
+.tone-green  { --tc: #4ade80; --tg: 74 222 128; }
+.tone-sky    { --tc: #38bdf8; --tg: 56 189 248; }
+.dz h1, .dz h2, .dz h3 { letter-spacing: -0.015em; font-weight: 650; }
+.dz-brand { font-weight: 700; }
+.dz-pagehead, .dz-banner { border-radius: 12px; }
+.dz-card, .dz-panel, .dz-figures div, .dz-serverlist li { border-radius: 10px; }
+.dz-switch-server, .dz-rail__add, .dz-picker, .dz-member, .dz-presets button, .dz-rewards li, .dz-ladder { border-radius: 8px; }
+.dz-nav__link { border-radius: 7px; }
+.dz-input, .dz-select, .dz-text, .dz-textarea, .dz-search { border-radius: 8px; }
+.dz .btn { border-radius: 8px; }
+.dz-tabs button, .dz-seg, .dz-seg button { border-radius: 8px; }
+.dz-headtile, .dz-stat__ico, .dz-banner__icon { border-radius: 10px; }
+.dz-top__rank { border-radius: 6px; }
+.dz-top li.is-first { background: var(--surface-2); }
 
-/* ---------- Pro theme: near-black neutrals, tighter corners, a different accent per feature ---------- */
-.dz[data-theme='pro'] {
-  --bg: #0a0a0c; --rail: #070708; --surface: #111114; --surface-2: #19191d; --bg-2: #0d0d10;
-  --line: #212126; --line-2: #31313a;
-  --text: #ececf1; --muted: #a2a2ad; --dim: #71717c;
-  --lamp: #5b9bff; --lamp-ink: #06101f; --nook: #5b9bff;
-  --brand: #5b9bff; --brand-soft: #5b9bff; --brand-line: rgb(91 155 255 / 0.4); --brand-line-strong: rgb(91 155 255 / 0.6);
-  --lavender: #a2a2ad;
-  --ok: #4ade80; --warn: #fbbf24; --bad: #f87171;
-  --tc: #5b9bff; --tg: 91 155 255;
-  --head: 'Figtree Variable', system-ui, sans-serif;
-  --r: 10px;
-}
-.dz[data-theme='pro'] .tone-violet { --tc: #7aa7ff; --tg: 122 167 255; }
-.dz[data-theme='pro'] .tone-pink   { --tc: #b79cff; --tg: 183 156 255; }
-.dz[data-theme='pro'] .tone-rose   { --tc: #ff7b7b; --tg: 255 123 123; }
-.dz[data-theme='pro'] .tone-cyan   { --tc: #36d4c0; --tg: 54 212 192; }
-.dz[data-theme='pro'] .tone-amber  { --tc: #fbbf24; --tg: 251 191 36; }
-.dz[data-theme='pro'] .tone-green  { --tc: #4ade80; --tg: 74 222 128; }
-.dz[data-theme='pro'] .tone-sky    { --tc: #38bdf8; --tg: 56 189 248; }
-.dz[data-theme='pro'] h1, .dz[data-theme='pro'] h2, .dz[data-theme='pro'] h3 { letter-spacing: -0.015em; font-weight: 650; }
-.dz[data-theme='pro'] .dz-brand { font-weight: 700; }
-.dz[data-theme='pro'] .dz-pagehead, .dz[data-theme='pro'] .dz-banner { border-radius: 12px; }
-.dz[data-theme='pro'] .dz-card, .dz[data-theme='pro'] .dz-panel, .dz[data-theme='pro'] .dz-figures div, .dz[data-theme='pro'] .dz-serverlist li { border-radius: 10px; }
-.dz[data-theme='pro'] .dz-switch-server, .dz[data-theme='pro'] .dz-rail__add, .dz[data-theme='pro'] .dz-picker, .dz[data-theme='pro'] .dz-member, .dz[data-theme='pro'] .dz-presets button, .dz[data-theme='pro'] .dz-rewards li, .dz[data-theme='pro'] .dz-ladder { border-radius: 8px; }
-.dz[data-theme='pro'] .dz-nav__link { border-radius: 7px; }
-.dz[data-theme='pro'] .dz-input, .dz[data-theme='pro'] .dz-select, .dz[data-theme='pro'] .dz-text, .dz[data-theme='pro'] .dz-textarea, .dz[data-theme='pro'] .dz-search { border-radius: 8px; }
-.dz[data-theme='pro'] .btn { border-radius: 8px; }
-.dz[data-theme='pro'] .dz-tabs button, .dz[data-theme='pro'] .dz-seg, .dz[data-theme='pro'] .dz-seg button { border-radius: 8px; }
-.dz[data-theme='pro'] .dz-headtile, .dz[data-theme='pro'] .dz-stat__ico, .dz[data-theme='pro'] .dz-banner__icon { border-radius: 10px; }
-.dz[data-theme='pro'] .dz-top__rank { border-radius: 6px; }
-.dz[data-theme='pro'] .dz-top li.is-first { background: var(--surface-2); }
-.dz[data-theme='pro'] .dz-doorway, .dz[data-theme='pro'] .dz-welcome__art img { border-radius: 22%; }
+.dz-top__spacer { flex: 1; }
 
 /* ---------- lists with filters (moderation, tickets) ---------- */
 .dz-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 14px; }
