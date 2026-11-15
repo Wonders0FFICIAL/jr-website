@@ -7,6 +7,7 @@ import { TiltCard } from '../components/TiltCard'
 import { Reveal } from '../components/Reveal'
 import { GlowMark } from '../components/GlowMark'
 import { WaitlistForm } from '../components/WaitlistForm'
+import { NookFeature } from '../components/NookFeature'
 import { AUDIENCES, PRINCIPLES, PRODUCTS, PRODUCT_BY_ID } from '../data/products'
 import { usePageMeta } from '../hooks/usePageMeta'
 import './Home.css'
@@ -20,10 +21,10 @@ export function Home() {
       <section className="hero" style={{ '--hero-accent': accent } as CSSProperties}>
         <div className="container hero__grid">
           <div className="hero__copy">
-            <p className="pill">
+            <Link className="pill pill--link" to="/nook/dashboard">
               <span className="pill__dot" aria-hidden="true" />
-              Five products in development
-            </p>
+              Nook is live. Five more in development
+            </Link>
             <h1>
               Software that makes <span className="hero__accent">life better.</span>
             </h1>
@@ -43,6 +44,8 @@ export function Home() {
           <HeroShowcase onProductChange={setAccent} />
         </div>
       </section>
+
+      <NookFeature />
 
       <section className="section" aria-labelledby="audience-title">
         <div className="container">
@@ -115,7 +118,6 @@ export function Home() {
           <ol className="principles">
             {PRINCIPLES.map((p, i) => (
               <Reveal as="li" key={p.title} delay={i * 80} className="principle">
-                <span className="principle__num" aria-hidden="true">0{i + 1}</span>
                 <h3>{p.title}</h3>
                 <p>{p.body}</p>
               </Reveal>

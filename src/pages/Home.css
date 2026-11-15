@@ -87,7 +87,9 @@
   padding: 28px;
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  background: var(--surface);
+  background:
+    radial-gradient(120% 80% at 0% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 65%),
+    var(--surface);
   display: flex;
   flex-direction: column;
 }
@@ -139,3 +141,10 @@
   .product-grid { grid-template-columns: 1fr; }
   .product-grid__cell:last-child { grid-column: auto; }
 }
+
+.pill--link { text-decoration: none; transition: border-color 0.2s ease, background 0.2s ease; }
+.pill--link:hover { border-color: var(--brand-line-strong); background: rgb(139 61 255 / 0.08); }
+.principle { border-top: 2px solid var(--brand); }
+.principle:nth-child(2) { border-top-color: #34d399; }
+.principle:nth-child(3) { border-top-color: #f2b24c; }
+.principle h3 { font-size: 1.6rem; }
