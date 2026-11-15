@@ -7,7 +7,6 @@ import { TiltCard } from '../components/TiltCard'
 import { Reveal } from '../components/Reveal'
 import { GlowMark } from '../components/GlowMark'
 import { WaitlistForm } from '../components/WaitlistForm'
-import { NookFeature } from '../components/NookFeature'
 import { AUDIENCES, PRINCIPLES, PRODUCTS, PRODUCT_BY_ID } from '../data/products'
 import { usePageMeta } from '../hooks/usePageMeta'
 import './Home.css'
@@ -21,10 +20,10 @@ export function Home() {
       <section className="hero" style={{ '--hero-accent': accent } as CSSProperties}>
         <div className="container hero__grid">
           <div className="hero__copy">
-            <Link className="pill pill--link" to="/nook/dashboard">
+            <p className="pill">
               <span className="pill__dot" aria-hidden="true" />
-              Nook is live. Five more in development
-            </Link>
+              Five products in development
+            </p>
             <h1>
               Software that makes <span className="hero__accent">life better.</span>
             </h1>
@@ -44,8 +43,6 @@ export function Home() {
           <HeroShowcase onProductChange={setAccent} />
         </div>
       </section>
-
-      <NookFeature />
 
       <section className="section" aria-labelledby="audience-title">
         <div className="container">

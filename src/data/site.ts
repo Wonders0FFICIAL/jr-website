@@ -4,6 +4,7 @@ export const SITE_NAME = 'JR.'
 
 export const NAV_LINKS = [
   { to: '/products', label: 'Products' },
+  { to: '/nook', label: 'Nook' },
   { to: '/pricing', label: 'Pricing' },
   { to: '/about', label: 'About' },
   { to: '/contact', label: 'Contact' },

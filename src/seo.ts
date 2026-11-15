@@ -40,6 +40,10 @@ export const SEO = {
     title: 'Terms of use',
     description: 'The terms for using the JR. website and joining the waitlist.',
   },
+  '/nook': {
+    title: 'Nook, levels and leaderboards for Discord',
+    description: 'Nook is a Discord bot by JR. with levels, rank titles, shareable leaderboards and a dashboard that stays out of your way.',
+  },
   '/nook/privacy': {
     title: 'Nook privacy policy',
     description: 'What the Nook Discord bot by JR. handles, why, and the control you have over it.',

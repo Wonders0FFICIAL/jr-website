@@ -1,4 +1,4 @@
-import { Navigate, Route, Routes } from 'react-router-dom'
+import { Route, Routes } from 'react-router-dom'
 import { Layout } from './components/Layout'
 import { Home } from './pages/Home'
 import { Products } from './pages/Products'
@@ -16,6 +16,7 @@ import { DashboardHome } from './dashboard/DashboardHome'
 import { DashboardCallback } from './dashboard/DashboardCallback'
 import { DashboardGuild } from './dashboard/DashboardGuild'
 import { DashboardLeveling } from './dashboard/DashboardLeveling'
+import { Nook } from './pages/Nook'
 import { PublicLeaderboard } from './dashboard/PublicLeaderboard'
 
 export default function App() {
@@ -30,7 +31,7 @@ export default function App() {
         <Route path="contact" element={<Contact />} />
         <Route path="privacy" element={<Privacy />} />
         <Route path="terms" element={<Terms />} />
-        <Route path="nook" element={<Navigate to="/nook/dashboard" replace />} />
+        <Route path="nook" element={<Nook />} />
         <Route path="nook/privacy" element={<NookPrivacy />} />
         <Route path="nook/terms" element={<NookTerms />} />
         <Route path="nook/leaderboard/:slug" element={<PublicLeaderboard />} />
