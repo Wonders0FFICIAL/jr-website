@@ -89,6 +89,9 @@ export type ModerationData = {
   top: { userId: string; username: string | null; count: number }[]
 }
 export type WarningsPage = { total: number; page: number; pageSize: number; rows: WarningRow[] }
+export type CaseType = 'ban' | 'softban' | 'unban' | 'kick' | 'mute' | 'unmute' | 'warn' | 'warn_remove'
+export type CaseRow = { caseId: string; type: CaseType; userId: string; username: string | null; moderator: string | null; reason: string; duration: string | null; active: boolean; expiresAt: string | null; createdAt: string }
+export type CasesPage = { total: number; page: number; pageSize: number; rows: CaseRow[] }
 export type TicketRow = { channelId: string; type: string; userId: string; username: string | null; status: string; createdAt: string; closedAt: string | null; channelName: string | null }
 export type TicketsData = {
   stats: { open: number; closed: number; total: number }

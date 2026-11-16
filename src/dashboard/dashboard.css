@@ -427,3 +427,6 @@ a.dz-modcard:hover { border-color: var(--tc); }
 .dz-bars rect.is-on { fill: var(--tc); }
 .dz-bars figcaption { display: flex; justify-content: space-between; margin-top: 8px; color: var(--dim); font-size: 0.82rem; }
 @media (max-width: 720px) { .dz-list--act li { grid-template-columns: auto minmax(0, 1fr); } .dz-list--act li > :nth-child(n+3) { grid-column: 2; justify-self: start; } }
+.dz-list--cases li { grid-template-columns: 150px minmax(0, 1fr) auto; }
+.dz-list--cases .dz-pill { justify-self: start; }
+@media (max-width: 720px) { .dz-list--cases li { grid-template-columns: minmax(0, 1fr); gap: 6px; } }

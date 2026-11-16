@@ -7,6 +7,7 @@ import { useQuiet } from './useQuiet'
 import { ApiError, api } from './api'
 import { ago } from './time'
 import { fmt } from './levelMath'
+import { CasesList } from './CasesList'
 import { usePageMeta } from '../hooks/usePageMeta'
 
 function DayChart({ days }: { days: { date: string; count: number }[] }) {
@@ -110,6 +111,7 @@ function Body({ id }: { id: string }) {
             </>
           )}
         </section>
+        <CasesList id={id} />
       </div>
       <p className="dz-muted dz-foot">Removing a warning here is the same as removing it with Nook’s moderation commands. New warnings are still issued in Discord.</p>
       <Toasts toasts={toast.toasts} />
