@@ -80,13 +80,13 @@ export type XpResult = {
   problems?: string[]
 }
 
-export type WarningRow = { caseId: string; userId: string; username: string | null; moderator: string | null; reason: string; createdAt: string }
+export type WarningRow = { caseId: string; userId: string; username: string | null; moderator: string | null; reason: string; severity: number; createdAt: string }
 export type ModerationData = {
   total: number
   warnedMembers: number
   byDay: { date: string; count: number }[]
   recent: WarningRow[]
-  top: { userId: string; username: string | null; count: number }[]
+  top: { userId: string; username: string | null; count: number; points: number }[]
 }
 export type WarningsPage = { total: number; page: number; pageSize: number; rows: WarningRow[] }
 export type CaseType = 'ban' | 'softban' | 'unban' | 'kick' | 'mute' | 'unmute' | 'warn' | 'warn_remove'

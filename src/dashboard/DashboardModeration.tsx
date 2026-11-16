@@ -63,14 +63,14 @@ function Body({ id }: { id: string }) {
           <DayChart days={d.byDay} />
         </section>
         <section className="dz-card tone-rose dz-span-5">
-          <div className="dz-card__head"><h2>Most warned</h2></div>
+          <div className="dz-card__head"><h2>Most warning points</h2></div>
           {d.top.length === 0 ? <p className="dz-muted">Nobody has been warned yet.</p> : (
             <ol className="dz-list">
               {d.top.map((m, i) => (
                 <li key={m.userId}>
                   <span className="dz-top__rank">{i + 1}</span>
                   <div className="dz-list__main"><strong>{m.username ?? 'Former member'}</strong></div>
-                  <button type="button" className="dz-pillbtn" onClick={() => setMember({ id: m.userId, name: m.username ?? 'Former member' })} title="Show only this member’s warnings">{m.count} warning{m.count === 1 ? '' : 's'}</button>
+                  <button type="button" className="dz-pillbtn" onClick={() => setMember({ id: m.userId, name: m.username ?? 'Former member' })} title="Show only this member’s warnings">{m.points} pt{m.points === 1 ? '' : 's'}<b>{m.count} warning{m.count === 1 ? '' : 's'}</b></button>
                 </li>
               ))}
             </ol>
@@ -93,7 +93,7 @@ function Body({ id }: { id: string }) {
                     <span className="dz-pill">{w.caseId}</span>
                     <div className="dz-list__main">
                       <strong><button type="button" className="dz-namebtn" onClick={() => setMember({ id: w.userId, name: w.username ?? 'Former member' })}>{w.username ?? 'Former member'}</button></strong>
-                      <span title={w.reason}>{w.reason || 'No reason given'}</span>
+                      <span title={w.reason}>{w.reason || 'No reason given'}{w.severity > 0 ? ` · severity ${w.severity}` : ''}</span>
                     </div>
                     <span className="dz-list__meta">{ago(w.createdAt)}{w.moderator ? ` · ${w.moderator}` : ''}</span>
                     {confirm === w.caseId ? (
