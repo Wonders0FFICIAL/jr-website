@@ -17,6 +17,7 @@ import { DashboardCallback } from './dashboard/DashboardCallback'
 import { DashboardGuild } from './dashboard/DashboardGuild'
 import { DashboardLeveling } from './dashboard/DashboardLeveling'
 import { DashboardModeration } from './dashboard/DashboardModeration'
+import { DashboardLogging } from './dashboard/DashboardLogging'
 import { DashboardTickets } from './dashboard/DashboardTickets'
 import { Nook } from './pages/Nook'
 import { PublicLeaderboard } from './dashboard/PublicLeaderboard'
@@ -44,6 +45,7 @@ export default function App() {
           <Route path=":guildId/leveling" element={<DashboardLeveling />} />
           <Route path=":guildId/moderation" element={<DashboardModeration />} />
           <Route path=":guildId/tickets" element={<DashboardTickets />} />
+          <Route path=":guildId/logging" element={<DashboardLogging />} />
         </Route>
         <Route path="*" element={<NotFound />} />
       </Route>

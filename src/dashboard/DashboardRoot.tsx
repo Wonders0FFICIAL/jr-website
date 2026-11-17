@@ -8,7 +8,7 @@ import { useInvite } from './invite'
 import '@fontsource-variable/figtree'
 import './dashboard.css'
 
-const SOON: [string, IconName][] = [['Welcome messages', 'door'], ['Logging', 'clock'], ['Role menus', 'users']]
+const SOON: [string, IconName][] = [['Welcome messages', 'door'], ['Role menus', 'users']]
 
 function Brand() {
   return (
@@ -55,6 +55,7 @@ export function DashboardRoot() {
             <NavLink to={`${base}/leveling`} className={(a) => `${cls(a)} tone-pink`}><Ico name="star" size={18} />Leveling</NavLink>
             <NavLink to={`${base}/moderation`} className={(a) => `${cls(a)} tone-rose`}><Ico name="shield" size={18} />Moderation</NavLink>
             <NavLink to={`${base}/tickets`} className={(a) => `${cls(a)} tone-cyan`}><Ico name="forum" size={18} />Tickets</NavLink>
+            <NavLink to={`${base}/logging`} className={(a) => `${cls(a)} tone-amber`}><Ico name="clock" size={18} />Logging</NavLink>
             <p className="dz-nav__label">Coming soon</p>
             {SOON.map(([n, ic]) => <span key={n} className="dz-nav__link is-soon" aria-disabled="true"><Ico name={ic} size={18} />{n}</span>)}
           </nav>

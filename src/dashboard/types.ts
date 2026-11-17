@@ -100,3 +100,13 @@ export type TicketsData = {
   recent: Omit<TicketRow, 'closedAt' | 'channelName'>[]
 }
 export type TicketsPage = { total: number; page: number; pageSize: number; rows: TicketRow[] }
+
+export type LogKind = 'mod' | 'member' | 'joinleave' | 'message' | 'server' | 'voice'
+export type LogChannel = { id: string; name: string; kind: 'text' | 'voice' | 'forum' | 'category'; canSend: boolean }
+export type LoggingData = {
+  channels: LogChannel[]
+  kinds: { kind: LogKind; label: string; description: string; channelId: string | null; automatic: { id: string; name: string } | null; effective: { id: string; name: string } | null }[]
+  groups: { title: string; events: { key: string; label: string; on: boolean }[] }[]
+  ignored: string[]
+}
+export type LoggingPatch = { channels?: Partial<Record<LogKind, string | null>>; events?: Record<string, boolean>; ignored?: string[] }

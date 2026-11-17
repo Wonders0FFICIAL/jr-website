@@ -430,3 +430,16 @@ a.dz-modcard:hover { border-color: var(--tc); }
 .dz-list--cases li { grid-template-columns: 150px minmax(0, 1fr) auto; }
 .dz-list--cases .dz-pill { justify-self: start; }
 @media (max-width: 720px) { .dz-list--cases li { grid-template-columns: minmax(0, 1fr); gap: 6px; } }
+
+/* ---------- logging page ---------- */
+.dz-lead { margin: 0 0 16px; max-width: 70ch; }
+.dz-logsel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 24px; }
+.dz-evgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); align-items: start; margin-bottom: var(--gap); }
+.dz-evgrid { margin-top: var(--gap); }
+.dz-evcol { display: grid; gap: var(--gap); align-content: start; }
+.dz-evcol > .dz-panel { grid-template-columns: minmax(0, 1fr); gap: 12px; margin-bottom: 0; padding: 22px 24px; }
+.dz-evlist { list-style: none; margin: 0; padding: 0; }
+.dz-evlist li + li { border-top: 1px solid rgb(255 255 255 / 0.06); }
+.dz-evlist label { display: flex; align-items: center; gap: 12px; padding: 11px 0; color: var(--text); cursor: pointer; }
+.dz-evlist input { width: 18px; height: 18px; accent-color: var(--lamp); flex: none; }
+@media (max-width: 900px) { .dz-logsel, .dz-evgrid { grid-template-columns: minmax(0, 1fr); } }
