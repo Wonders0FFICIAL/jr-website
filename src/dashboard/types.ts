@@ -110,3 +110,12 @@ export type LoggingData = {
   ignored: string[]
 }
 export type LoggingPatch = { channels?: Partial<Record<LogKind, string | null>>; events?: Record<string, boolean>; ignored?: string[] }
+
+export type EscalationTier = { points: number; action: 'mute' | 'kick' | 'ban'; duration: string | null }
+export type ModSettings = { warnAlertPoints: number; decayDays: number; escalation: { enabled: boolean; tiers: EscalationTier[] }; lockStaffRoles: string[] }
+export type ModSettingsData = {
+  settings: ModSettings
+  roles: { id: string; name: string; color: string | null }[]
+  locked: { channelId: string; name: string | null; reason: string | null; by: string | null; lockedAt: string; expiresAt: string | null; lockdown: boolean }[]
+  limits: { MAX_TIERS: number; MAX_POINTS: number; MAX_DECAY_DAYS: number; MAX_STAFF_ROLES: number }
+}

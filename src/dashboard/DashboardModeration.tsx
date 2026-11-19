@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { GuildGate, PageHead } from './DashboardGuild'
 import { Ico } from './Icons'
 import { Notice, Spinner, Toasts, useToasts } from './ui'
@@ -125,7 +126,7 @@ export function DashboardModeration() {
     <GuildGate>
       {(data) => (
         <>
-          <PageHead title="Moderation" sub={`Warnings in ${data.guild.name}.`} icon="shield" tone="rose" />
+          <PageHead title="Moderation" sub={`Warnings in ${data.guild.name}.`} icon="shield" tone="rose" action={<Link to={`/nook/dashboard/${data.guild.id}/moderation/settings`} className="btn btn-ghost btn-sm dz-btn-ico"><Ico name="sliders" size={16} />Settings</Link>} />
           <Body id={data.guild.id} />
         </>
       )}
