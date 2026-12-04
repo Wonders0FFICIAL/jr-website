@@ -34,7 +34,7 @@ jobs:
           TIMESTAMP="$(date -u +%s)"
 
           PAYLOAD=$(jq -n \
-            --arg username "JR. Repository Updates" \
+            --arg username "JR. Website Updates" \
             --arg title "🚀 New Commit — ${REPOSITORY}" \
             --arg url "${COMMIT_URL}" \
             --arg message "${COMMIT_MESSAGE}" \
