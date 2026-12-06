@@ -19,6 +19,7 @@ import { DashboardLeveling } from './dashboard/DashboardLeveling'
 import { DashboardModeration } from './dashboard/DashboardModeration'
 import { DashboardModSettings } from './dashboard/DashboardModSettings'
 import { DashboardLogging } from './dashboard/DashboardLogging'
+import { DashboardStickers } from './dashboard/DashboardStickers'
 import { DashboardTickets } from './dashboard/DashboardTickets'
 import { Nook } from './pages/Nook'
 import { PublicLeaderboard } from './dashboard/PublicLeaderboard'
@@ -42,6 +43,7 @@ export default function App() {
         <Route path="nook/dashboard" element={<DashboardRoot />}>
           <Route index element={<DashboardHome />} />
           <Route path="callback" element={<DashboardCallback />} />
+          <Route path="stickers" element={<DashboardStickers />} />
           <Route path=":guildId" element={<DashboardGuild />} />
           <Route path=":guildId/leveling" element={<DashboardLeveling />} />
           <Route path=":guildId/moderation" element={<DashboardModeration />} />

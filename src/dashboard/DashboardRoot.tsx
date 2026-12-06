@@ -56,6 +56,7 @@ export function DashboardRoot() {
             <NavLink to={`${base}/moderation`} className={(a) => `${cls(a)} tone-rose`}><Ico name="shield" size={18} />Moderation</NavLink>
             <NavLink to={`${base}/tickets`} className={(a) => `${cls(a)} tone-cyan`}><Ico name="forum" size={18} />Tickets</NavLink>
             <NavLink to={`${base}/logging`} className={(a) => `${cls(a)} tone-amber`}><Ico name="clock" size={18} />Logging</NavLink>
+            {me?.media && <NavLink to="/nook/dashboard/stickers" className={(a) => `${cls(a)} tone-green`}><Ico name="image" size={18} />Stickers</NavLink>}
             <p className="dz-nav__label">Coming soon</p>
             {SOON.map(([n, ic]) => <span key={n} className="dz-nav__link is-soon" aria-disabled="true"><Ico name={ic} size={18} />{n}</span>)}
           </nav>
@@ -74,7 +75,7 @@ export function DashboardRoot() {
 
   return (
     <div className="dz dz--top">
-      <header className="dz-top"><Brand /><span className="dz-top__spacer" />{invite && me ? <a className="btn btn-discord btn-sm dz-btn-ico" href={invite} target="_blank" rel="noopener noreferrer"><Ico name="plus" size={16} />Add to Discord</a> : null}{user}</header>
+      <header className="dz-top"><Brand /><span className="dz-top__spacer" />{me?.media && <NavLink to="/nook/dashboard/stickers" className="btn btn-ghost btn-sm dz-btn-ico"><Ico name="image" size={16} />Stickers</NavLink>}{invite && me ? <a className="btn btn-discord btn-sm dz-btn-ico" href={invite} target="_blank" rel="noopener noreferrer"><Ico name="plus" size={16} />Add to Discord</a> : null}{user}</header>
       <div className="dz-body"><Outlet /></div>
     </div>
   )

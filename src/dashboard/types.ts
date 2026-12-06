@@ -49,6 +49,8 @@ export type GuildSnapshot = {
 export type Me = {
   user: { id: string; username: string; globalName: string | null; avatar: string | null }
   guilds: { id: string; name: string; icon: string | null; owner: boolean; botIn: boolean }[]
+  /** True when this account may use the sticker library. */
+  media?: boolean
   expiresAt: string
 }
 
@@ -118,4 +120,19 @@ export type ModSettingsData = {
   roles: { id: string; name: string; color: string | null }[]
   locked: { channelId: string; name: string | null; reason: string | null; by: string | null; lockedAt: string; expiresAt: string | null; lockdown: boolean }[]
   limits: { MAX_TIERS: number; MAX_POINTS: number; MAX_DECAY_DAYS: number; MAX_STAFF_ROLES: number }
+}
+
+export type MediaScope = 'personal' | 'shared'
+export type MediaType = 'sticker' | 'image' | 'gif'
+export type MediaItem = {
+  id: string; name: string; type: MediaType; mime: string; size: number
+  width: number | null; height: number | null; animated: boolean
+  addedByName: string; mine: boolean; createdAt: string
+}
+export type MediaUsage = { count: number; bytes: number; maxCount: number; maxBytes: number }
+export type MediaLibrary = {
+  scope: MediaScope
+  items: MediaItem[]
+  usage: { personal: MediaUsage; shared: MediaUsage }
+  limits: { maxFileBytes: number; nameMax: number; types: MediaType[] }
 }
