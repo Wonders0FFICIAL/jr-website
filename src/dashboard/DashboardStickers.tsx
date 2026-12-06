@@ -99,6 +99,7 @@ function Body() {
   const [queue, setQueue] = useState<Queued[]>([])
   const [batchType, setBatchType] = useState<BatchType>('sticker')
   const [uploading, setUploading] = useState(false)
+  const [copying, setCopying] = useState(false)
   const [dragging, setDragging] = useState(false)
   const fileInput = useRef<HTMLInputElement>(null)
   const keyN = useRef(0)
@@ -118,7 +119,9 @@ function Body() {
     const t = q.trim().toLowerCase()
     return (lib?.items ?? []).filter((i) => (kind === 'all' || i.type === kind) && (!t || i.name.includes(t)))
   }, [lib, q, kind])
-  const mineIds = useMemo(() => new Set(items.filter((i) => i.mine).map((i) => i.id)), [items])
+  // Own items can always be picked; in the shared library everything can (to copy it to your own library).
+  const pickable = (i: MediaItem) => scope === 'shared' || i.mine
+  const mineIds = useMemo(() => new Set(items.filter((i) => scope === 'shared' || i.mine).map((i) => i.id)), [items, scope])
 
   /* ---------- adding files ---------- */
   const addFiles = (files: FileList | File[]) => {
@@ -179,6 +182,20 @@ function Body() {
   const share = async (it: MediaItem) => {
     try { await api.shareMedia(it.id); toast.ok(`${it.name} was copied to the shared library.`); await load(scope) }
     catch (e) { toast.err(e instanceof ApiError ? e.message : 'Could not share. Try again.') }
+  }
+  const copyToMine = async (ids: string[] | null) => {
+    setCopying(true)
+    try {
+      const r = await api.copyMedia(ids)
+      const renamed = r.added.filter((a) => a.name !== a.from).length
+      if (r.added.length) toast.ok(`Added ${r.added.length} ${r.added.length === 1 ? 'item' : 'items'} to your library${renamed ? ` (${renamed} renamed because the name was taken)` : ''}.`)
+      else if (!r.stopped && !r.failed.length) toast.err('Nothing to add.')
+      if (r.stopped) toast.err(`${r.stopped}${r.remaining ? ` ${r.remaining} not copied.` : ''}`)
+      else if (r.failed.length) toast.err(`Could not copy ${r.failed.length}: ${r.failed[0].name} (${r.failed[0].reason})`)
+      setSelected(new Set())
+      await load(scope)
+    } catch (e) { toast.err(e instanceof ApiError ? e.message : 'Could not copy. Try again.') }
+    finally { setCopying(false) }
   }
   const confirmDelete = async () => {
     if (!pendingDelete) return
@@ -255,6 +272,9 @@ function Body() {
       <div className="dz-stk-tools">
         <div className="dz-searchbox"><Ico name="search" size={16} /><input className="dz-search" type="search" placeholder="Search by name" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search stickers" /></div>
         <Segmented<'all' | 'sticker' | 'image' | 'gif'> label="Type" value={kind} onChange={setKind} options={[{ value: 'all', label: 'All' }, { value: 'sticker', label: 'Stickers' }, { value: 'image', label: 'Images' }, { value: 'gif', label: 'GIFs' }]} />
+        {scope === 'shared' && lib.items.length > 0 && (
+          <button type="button" className="btn btn-ghost btn-sm dz-btn-ico" disabled={copying} onClick={() => copyToMine(null)}><Ico name="copy" size={16} />{copying ? 'Adding…' : 'Add all to my library'}</button>
+        )}
         <button type="button" className="btn btn-primary btn-sm dz-btn-ico" onClick={() => fileInput.current?.click()}><Ico name="plus" size={16} />Add stickers</button>
         <input ref={fileInput} type="file" accept={ACCEPT} multiple hidden onChange={(e) => { if (e.target.files) addFiles(e.target.files); e.target.value = '' }} />
       </div>
@@ -263,7 +283,8 @@ function Body() {
         <div className="dz-stk-bulk" role="region" aria-label="Selection">
           <span><strong>{selected.size}</strong> selected</span>
           <button type="button" className="btn btn-ghost btn-sm" onClick={() => setSelected(new Set())}>Clear</button>
-          <button type="button" className="btn btn-ghost btn-sm dz-btn-ico dz-stk-del" onClick={() => setPendingDelete([...selected])}><Ico name="trash" size={15} />Delete</button>
+          {scope === 'shared' && <button type="button" className="btn btn-primary btn-sm dz-btn-ico" disabled={copying} onClick={() => copyToMine([...selected])}><Ico name="copy" size={15} />{copying ? 'Adding…' : 'Add to my library'}</button>}
+          {[...selected].every((id) => lib.items.find((i) => i.id === id)?.mine) && <button type="button" className="btn btn-ghost btn-sm dz-btn-ico dz-stk-del" onClick={() => setPendingDelete([...selected])}><Ico name="trash" size={15} />Delete</button>}
         </div>
       )}
 
@@ -283,7 +304,7 @@ function Body() {
           <ul className="dz-stk-grid">
             {items.map((it) => (
               <li key={it.id} className={`dz-stk-card ${selected.has(it.id) ? 'is-on' : ''}`}>
-                {it.mine && <label className="dz-stk-check"><input type="checkbox" checked={selected.has(it.id)} onChange={() => toggle(it.id)} aria-label={`Select ${it.name}`} /></label>}
+                {pickable(it) && <label className="dz-stk-check"><input type="checkbox" checked={selected.has(it.id)} onChange={() => toggle(it.id)} aria-label={`Select ${it.name}`} /></label>}
                 <button type="button" className="dz-stk-thumb" onClick={() => setPreview(it)} aria-label={`Preview ${it.name}`}>
                   <Thumb id={it.id} scope={scope} name={it.name} />
                   {it.animated && <span className="dz-chip dz-stk-badge">Animated</span>}
@@ -300,6 +321,7 @@ function Body() {
                 <div className="dz-stk-actions">
                   <button type="button" className="dz-iconbtn" title={`Copy ${cmdPrefix}${it.name}`} aria-label={`Copy command for ${it.name}`} onClick={() => copyCmd(it)}><Ico name="copy" size={16} /></button>
                   {it.mine && <button type="button" className="dz-iconbtn" title="Rename" aria-label={`Rename ${it.name}`} onMouseDown={(e) => e.preventDefault()} onClick={() => setEditing({ id: it.id, text: it.name })}><Ico name="pencil" size={16} /></button>}
+                  {scope === 'shared' && <button type="button" className="dz-iconbtn" title="Add to my library" aria-label={`Add ${it.name} to my library`} disabled={copying} onClick={() => copyToMine([it.id])}><Ico name="plus" size={16} /></button>}
                   {scope === 'personal' && <button type="button" className="dz-iconbtn" title="Copy to the shared library" aria-label={`Copy ${it.name} to the shared library`} onClick={() => share(it)}><Ico name="users" size={16} /></button>}
                   {it.mine && <button type="button" className="dz-iconbtn dz-stk-del" title="Delete" aria-label={`Delete ${it.name}`} onClick={() => setPendingDelete([it.id])}><Ico name="trash" size={16} /></button>}
                 </div>

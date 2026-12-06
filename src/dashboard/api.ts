@@ -102,6 +102,7 @@ export const api = {
   media: (scope: MediaScope) => request<MediaLibrary>('GET', `/api/media?scope=${scope}`),
   renameMedia: (id: string, scope: MediaScope, name: string) => request<{ item: MediaItem }>('PUT', `/api/media/${id}`, { scope, name }),
   deleteMedia: (id: string, scope: MediaScope) => request<{ ok: true }>('DELETE', `/api/media/${id}?scope=${scope}`),
+  copyMedia: (ids: string[] | null) => request<{ added: { from: string; name: string }[]; failed: { name: string; reason: string }[]; stopped: string | null; remaining: number }>('POST', '/api/media/copy', ids ? { ids } : {}),
   shareMedia: (id: string) => request<{ item: MediaItem }>('POST', `/api/media/${id}/share`, {}),
   mediaBlob: async (id: string, scope: MediaScope, thumb: boolean) =>
     (await authFetch(`/api/media/${id}/file?scope=${scope}${thumb ? '&thumb=1' : ''}`)).blob(),
