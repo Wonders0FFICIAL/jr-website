@@ -19,6 +19,7 @@ import { DashboardLeveling } from './dashboard/DashboardLeveling'
 import { DashboardModeration } from './dashboard/DashboardModeration'
 import { DashboardModSettings } from './dashboard/DashboardModSettings'
 import { DashboardLogging } from './dashboard/DashboardLogging'
+import { DashboardAutomod } from './dashboard/DashboardAutomod'
 import { DashboardStickers } from './dashboard/DashboardStickers'
 import { DashboardTickets } from './dashboard/DashboardTickets'
 import { Nook } from './pages/Nook'
@@ -50,6 +51,7 @@ export default function App() {
           <Route path=":guildId/tickets" element={<DashboardTickets />} />
           <Route path=":guildId/moderation/settings" element={<DashboardModSettings />} />
           <Route path=":guildId/logging" element={<DashboardLogging />} />
+          <Route path=":guildId/automod" element={<DashboardAutomod />} />
         </Route>
         <Route path="*" element={<NotFound />} />
       </Route>

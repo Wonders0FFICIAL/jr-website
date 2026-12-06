@@ -513,3 +513,7 @@ a.dz-modcard:hover { border-color: var(--tc); }
   .dz-stk-queue li > .dz-iconbtn { grid-row: 1; grid-column: 3; }
   .dz-stk-check { opacity: 1; }
 }
+
+/* ---------- AutoMod ---------- */
+.dz-rulebody { display: grid; gap: 22px; padding-top: 20px; margin-top: 4px; border-top: 1px solid var(--line); }
+.dz-rulebody > * + * { margin-top: 0; }

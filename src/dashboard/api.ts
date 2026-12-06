@@ -1,4 +1,4 @@
-import type { PublicLeaderboardData, GuildSnapshot, Leaderboard, LadderResult, LevelingConfig, MemberInfo, Me, Period, XpResult, ModerationData, LoggingData, LoggingPatch, ModSettingsData, ModSettings, TicketsData, WarningsPage, CasesPage, TicketsPage, MediaItem, MediaLibrary, MediaScope } from './types'
+import type { PublicLeaderboardData, GuildSnapshot, Leaderboard, LadderResult, LevelingConfig, MemberInfo, Me, Period, XpResult, ModerationData, LoggingData, LoggingPatch, ModSettingsData, ModSettings, TicketsData, WarningsPage, CasesPage, TicketsPage, MediaItem, MediaLibrary, MediaScope, AutomodData, AutomodSettings } from './types'
 
 /** Public URL of the bot's dashboard API (set VITE_NOOK_API_URL in Vercel). No trailing slash. */
 export const API_URL: string = ((import.meta.env.VITE_NOOK_API_URL as string | undefined) ?? '').replace(/\/+$/, '')
@@ -97,6 +97,8 @@ export const api = {
   moderation: (id: string) => request<ModerationData>('GET', `${g(id)}/moderation`),
   modSettings: (id: string) => request<ModSettingsData>('GET', `${g(id)}/moderation/settings`),
   saveModSettings: (id: string, patch: Partial<ModSettings>) => request<ModSettingsData>('PUT', `${g(id)}/moderation/settings`, patch),
+  automod: (id: string) => request<AutomodData>('GET', `${g(id)}/automod`),
+  saveAutomod: (id: string, settings: AutomodSettings) => request<AutomodData>('PUT', `${g(id)}/automod`, settings),
   logging: (id: string) => request<LoggingData>('GET', `${g(id)}/logging`),
   saveLogging: (id: string, patch: LoggingPatch) => request<LoggingData>('PUT', `${g(id)}/logging`, patch),
   media: (scope: MediaScope) => request<MediaLibrary>('GET', `/api/media?scope=${scope}`),

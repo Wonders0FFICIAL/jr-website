@@ -136,3 +136,21 @@ export type MediaLibrary = {
   usage: { personal: MediaUsage; shared: MediaUsage }
   limits: { maxFileBytes: number; nameMax: number; types: MediaType[] }
 }
+
+export type AutomodAction = 'delete' | 'warn' | 'mute'
+export type AutomodSettings = {
+  enabled: boolean
+  muteMinutes: number
+  warnSeverity: number
+  ignoredChannels: string[]
+  ignoredRoles: string[]
+  spam: { enabled: boolean; messages: number; seconds: number; duplicates: number; action: AutomodAction }
+  links: { enabled: boolean; mode: 'all' | 'invites'; allowed: string[]; action: AutomodAction }
+  mentions: { enabled: boolean; max: number; action: AutomodAction }
+  words: { enabled: boolean; list: string[]; action: AutomodAction }
+}
+export type AutomodData = {
+  settings: AutomodSettings
+  channels: { id: string; name: string; kind: 'text' | 'voice' | 'forum' | 'category' }[]
+  roles: { id: string; name: string; color: string | null }[]
+}
