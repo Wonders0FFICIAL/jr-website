@@ -517,3 +517,27 @@ a.dz-modcard:hover { border-color: var(--tc); }
 /* ---------- AutoMod ---------- */
 .dz-rulebody { display: grid; gap: 22px; padding-top: 20px; margin-top: 4px; border-top: 1px solid var(--line); }
 .dz-rulebody > * + * { margin-top: 0; }
+
+/* ---------- Appeals ---------- */
+.dz-appeal-list { display: grid; gap: 20px; }
+.dz-panel.dz-appeal { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 28px; }
+.dz-appeal-page { padding-top: 56px; padding-bottom: 72px; }
+.dz-appeal-page .dz-hero { margin-bottom: 28px; }
+.dz-appeal__head { display: flex; align-items: center; gap: 16px; }
+.dz-appeal__head img, .dz-appeal__ph { width: 48px; height: 48px; border-radius: 12px; background: var(--surface-2); object-fit: cover; }
+.dz-appeal__ph { display: grid; place-items: center; font-weight: 700; }
+.dz-appeal__head h2 { font-size: 1.15rem; }
+.dz-appeal__reason { display: grid; gap: 4px; padding: 14px 16px; border-radius: var(--r); background: var(--bg-2); }
+.dz-appeal__reason span, .dz-appeal__intro { color: var(--muted); white-space: pre-wrap; }
+.dz-appeal-form { display: grid; gap: 22px; }
+.dz-hint.is-bad { color: var(--bad); }
+.dz-ap-bar { margin-bottom: 18px; }
+.dz-ap-list { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.dz-ap-item { display: grid; gap: 14px; padding: 20px 22px; border: 1px solid var(--line); border-radius: var(--r); background: var(--bg-2); }
+.dz-ap-item header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.dz-ap-answer strong { display: block; margin-bottom: 4px; font-size: 0.85rem; color: var(--muted); }
+.dz-ap-answer p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.dz-ap-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.dz-ap-confirm { display: grid; gap: 10px; }
+.dz-ap-accepted { color: var(--ok); }
+.dz-ap-denied { color: var(--bad); }

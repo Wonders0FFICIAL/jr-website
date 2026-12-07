@@ -52,6 +52,10 @@ export const SEO = {
     title: 'Nook terms of service',
     description: 'The rules for using the Nook Discord bot by JR.',
   },
+  '/nook/appeal': {
+    title: 'Appeal a ban',
+    description: 'Appeal a ban from a Discord server that uses Nook.',
+  },
   '/nook/leaderboard': {
     title: 'Nook leaderboard',
     description: 'A server’s public Nook leaderboard: top members by XP and level.',

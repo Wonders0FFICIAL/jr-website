@@ -55,6 +55,7 @@ export function DashboardRoot() {
             <NavLink to={`${base}/leveling`} className={(a) => `${cls(a)} tone-pink`}><Ico name="star" size={18} />Leveling</NavLink>
             <NavLink to={`${base}/moderation`} className={(a) => `${cls(a)} tone-rose`}><Ico name="shield" size={18} />Moderation</NavLink>
             <NavLink to={`${base}/automod`} className={(a) => `${cls(a)} tone-sky`}><Ico name="wand" size={18} />AutoMod</NavLink>
+            <NavLink to={`${base}/appeals`} className={(a) => `${cls(a)} tone-amber`}><Ico name="mail" size={18} />Appeals</NavLink>
             <NavLink to={`${base}/tickets`} className={(a) => `${cls(a)} tone-cyan`}><Ico name="forum" size={18} />Tickets</NavLink>
             <NavLink to={`${base}/logging`} className={(a) => `${cls(a)} tone-amber`}><Ico name="clock" size={18} />Logging</NavLink>
             {me?.media && <NavLink to="/nook/dashboard/stickers" className={(a) => `${cls(a)} tone-green`}><Ico name="image" size={18} />Stickers</NavLink>}

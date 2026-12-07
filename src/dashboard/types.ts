@@ -154,3 +154,22 @@ export type AutomodData = {
   channels: { id: string; name: string; kind: 'text' | 'voice' | 'forum' | 'category' }[]
   roles: { id: string; name: string; color: string | null }[]
 }
+
+export type AppealStatus = 'pending' | 'accepted' | 'denied'
+export type AppealRow = {
+  id: string; userId: string; username: string; avatar: string | null; banReason: string | null
+  answers: { why: string; unban: string; extra: string }
+  status: AppealStatus; createdAt: string; decidedAt: string | null; decidedByTag: string | null; note: string | null
+}
+export type AppealSettings = { enabled: boolean; channelId: string | null; cooldownDays: number; intro: string }
+export type AppealsData = {
+  settings: AppealSettings
+  channels: { id: string; name: string; canSend: boolean }[]
+  counts: Record<AppealStatus, number>
+  items: AppealRow[]; total: number; page: number; status: AppealStatus | 'all'
+}
+export type MyAppeals = {
+  appeals: { guildId: string; guildName: string; icon: string | null; banned: boolean; banReason: string | null; intro: string | null; canAppeal: boolean; waitUntil: string | null
+    last: { status: AppealStatus; createdAt: string; decidedAt: string | null; note: string | null } | null }[]
+  limits: { min: number; max: number }
+}

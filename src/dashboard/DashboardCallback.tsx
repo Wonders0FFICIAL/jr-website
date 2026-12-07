@@ -26,7 +26,13 @@ export function DashboardCallback() {
     window.history.replaceState(null, '', window.location.pathname)
     if (token) {
       setToken(token)
-      navigate('/nook/dashboard', { replace: true })
+      let back = '/nook/dashboard'
+      try {
+        const r = sessionStorage.getItem('nook.return')
+        sessionStorage.removeItem('nook.return')
+        if (r && /^\/nook\/[a-z0-9/_-]*$/i.test(r)) back = r
+      } catch { /* storage blocked */ }
+      navigate(back, { replace: true })
     } else {
       setError(MESSAGES[err ?? ''] ?? 'Something went wrong while logging in.')
     }

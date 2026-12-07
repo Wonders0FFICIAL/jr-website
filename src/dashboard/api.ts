@@ -1,4 +1,4 @@
-import type { PublicLeaderboardData, GuildSnapshot, Leaderboard, LadderResult, LevelingConfig, MemberInfo, Me, Period, XpResult, ModerationData, LoggingData, LoggingPatch, ModSettingsData, ModSettings, TicketsData, WarningsPage, CasesPage, TicketsPage, MediaItem, MediaLibrary, MediaScope, AutomodData, AutomodSettings } from './types'
+import type { PublicLeaderboardData, GuildSnapshot, Leaderboard, LadderResult, LevelingConfig, MemberInfo, Me, Period, XpResult, ModerationData, LoggingData, LoggingPatch, ModSettingsData, ModSettings, TicketsData, WarningsPage, CasesPage, TicketsPage, MediaItem, MediaLibrary, MediaScope, AutomodData, AutomodSettings, AppealsData, AppealSettings, AppealRow, MyAppeals } from './types'
 
 /** Public URL of the bot's dashboard API (set VITE_NOOK_API_URL in Vercel). No trailing slash. */
 export const API_URL: string = ((import.meta.env.VITE_NOOK_API_URL as string | undefined) ?? '').replace(/\/+$/, '')
@@ -97,6 +97,11 @@ export const api = {
   moderation: (id: string) => request<ModerationData>('GET', `${g(id)}/moderation`),
   modSettings: (id: string) => request<ModSettingsData>('GET', `${g(id)}/moderation/settings`),
   saveModSettings: (id: string, patch: Partial<ModSettings>) => request<ModSettingsData>('PUT', `${g(id)}/moderation/settings`, patch),
+  myAppeals: () => request<MyAppeals>('GET', '/api/appeal'),
+  submitAppeal: (guildId: string, a: { why: string; unban: string; extra: string }) => request<{ ok: true }>('POST', '/api/appeal', { guildId, ...a }),
+  appeals: (id: string, status: string, page: number) => request<AppealsData>('GET', `${g(id)}/appeals?status=${status}&page=${page}`),
+  saveAppealSettings: (id: string, s: AppealSettings) => request<AppealsData>('PUT', `${g(id)}/appeals/settings`, s),
+  decideAppeal: (id: string, appealId: string, decision: 'accept' | 'deny', note: string) => request<{ appeal: AppealRow }>('POST', `${g(id)}/appeals/${appealId}/decide`, { decision, note }),
   automod: (id: string) => request<AutomodData>('GET', `${g(id)}/automod`),
   saveAutomod: (id: string, settings: AutomodSettings) => request<AutomodData>('PUT', `${g(id)}/automod`, settings),
   logging: (id: string) => request<LoggingData>('GET', `${g(id)}/logging`),
