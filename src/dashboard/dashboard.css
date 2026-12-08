@@ -541,3 +541,5 @@ a.dz-modcard:hover { border-color: var(--tc); }
 .dz-ap-confirm { display: grid; gap: 10px; }
 .dz-ap-accepted { color: var(--ok); }
 .dz-ap-denied { color: var(--bad); }
+
+.dz-label { display: block; margin-bottom: 8px; font-size: 0.9rem; font-weight: 700; }

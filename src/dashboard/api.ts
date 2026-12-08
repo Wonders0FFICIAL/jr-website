@@ -98,7 +98,7 @@ export const api = {
   modSettings: (id: string) => request<ModSettingsData>('GET', `${g(id)}/moderation/settings`),
   saveModSettings: (id: string, patch: Partial<ModSettings>) => request<ModSettingsData>('PUT', `${g(id)}/moderation/settings`, patch),
   myAppeals: () => request<MyAppeals>('GET', '/api/appeal'),
-  submitAppeal: (guildId: string, a: { why: string; unban: string; extra: string }) => request<{ ok: true }>('POST', '/api/appeal', { guildId, ...a }),
+  submitAppeal: (guildId: string, type: string, ref: string | null, a: { why: string; unban: string; extra: string }) => request<{ ok: true }>('POST', '/api/appeal', { guildId, type, ref, ...a }),
   appeals: (id: string, status: string, page: number) => request<AppealsData>('GET', `${g(id)}/appeals?status=${status}&page=${page}`),
   saveAppealSettings: (id: string, s: AppealSettings) => request<AppealsData>('PUT', `${g(id)}/appeals/settings`, s),
   decideAppeal: (id: string, appealId: string, decision: 'accept' | 'deny', note: string) => request<{ appeal: AppealRow }>('POST', `${g(id)}/appeals/${appealId}/decide`, { decision, note }),
