@@ -1,4 +1,4 @@
-import type { PublicLeaderboardData, GuildSnapshot, Leaderboard, LadderResult, LevelingConfig, MemberInfo, Me, Period, XpResult, ModerationData, LoggingData, LoggingPatch, ModSettingsData, ModSettings, TicketsData, WarningsPage, CasesPage, TicketsPage, MediaItem, MediaLibrary, MediaScope, AutomodData, AutomodSettings, AppealsData, AppealSettings, AppealRow, MyAppeals } from './types'
+import type { PublicLeaderboardData, GuildSnapshot, Leaderboard, LadderResult, LevelingConfig, MemberInfo, Me, Period, XpResult, ModerationData, LoggingData, LoggingPatch, ModSettingsData, ModSettings, TicketsData, WarningsPage, CasesPage, TicketsPage, MediaItem, MediaLibrary, MediaScope, AutomodData, AutomodSettings, AppealsData, AppealSettings, AppealRow, MyAppeals, SecurityData, SecuritySettings } from './types'
 
 /** Public URL of the bot's dashboard API (set VITE_NOOK_API_URL in Vercel). No trailing slash. */
 export const API_URL: string = ((import.meta.env.VITE_NOOK_API_URL as string | undefined) ?? '').replace(/\/+$/, '')
@@ -102,6 +102,9 @@ export const api = {
   appeals: (id: string, status: string, page: number) => request<AppealsData>('GET', `${g(id)}/appeals?status=${status}&page=${page}`),
   saveAppealSettings: (id: string, s: AppealSettings) => request<AppealsData>('PUT', `${g(id)}/appeals/settings`, s),
   decideAppeal: (id: string, appealId: string, decision: 'accept' | 'deny', note: string) => request<{ appeal: AppealRow }>('POST', `${g(id)}/appeals/${appealId}/decide`, { decision, note }),
+  security: (id: string) => request<SecurityData>('GET', `${g(id)}/security`),
+  saveSecurity: (id: string, s: SecuritySettings) => request<SecurityData>('PUT', `${g(id)}/security`, s),
+  endRaid: (id: string) => request<SecurityData>('POST', `${g(id)}/security/raid/end`, {}),
   automod: (id: string) => request<AutomodData>('GET', `${g(id)}/automod`),
   saveAutomod: (id: string, settings: AutomodSettings) => request<AutomodData>('PUT', `${g(id)}/automod`, settings),
   logging: (id: string) => request<LoggingData>('GET', `${g(id)}/logging`),

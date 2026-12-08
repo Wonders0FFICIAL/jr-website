@@ -173,3 +173,18 @@ export type MyAppeal = { guildId: string; guildName: string; icon: string | null
   canAppeal: boolean; waitUntil: string | null; until?: string; at?: string
   last: { status: AppealStatus; createdAt: string; decidedAt: string | null; note: string | null } | null }
 export type MyAppeals = { appeals: MyAppeal[]; limits: { min: number; max: number } }
+
+export type NukeKind = 'channels' | 'roles' | 'bans' | 'kicks'
+export type NukeRule = { enabled: boolean; limit: number; seconds: number }
+export type SecuritySettings = {
+  alertChannelId: string | null
+  raid: { enabled: boolean; joins: number; seconds: number; action: 'kick' | 'ban' | 'timeout'; durationMinutes: number
+    newAccounts: { enabled: boolean; days: number; action: 'kick' | 'ban' } }
+  nuke: { enabled: boolean; action: 'strip' | 'kick' | 'ban'; trusted: string[] } & Record<NukeKind, NukeRule>
+}
+export type SecurityData = {
+  settings: SecuritySettings
+  channels: { id: string; name: string; canSend: boolean }[]
+  raid: { active: boolean; until: string | null; count: number }
+  perms: { kick: boolean; ban: boolean; timeout: boolean; auditLog: boolean; manageRoles: boolean }
+}

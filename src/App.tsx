@@ -20,6 +20,7 @@ import { DashboardModeration } from './dashboard/DashboardModeration'
 import { DashboardModSettings } from './dashboard/DashboardModSettings'
 import { DashboardLogging } from './dashboard/DashboardLogging'
 import { DashboardAutomod } from './dashboard/DashboardAutomod'
+import { DashboardSecurity } from './dashboard/DashboardSecurity'
 import { DashboardAppeals } from './dashboard/DashboardAppeals'
 import { NookAppeal } from './pages/NookAppeal'
 import { DashboardStickers } from './dashboard/DashboardStickers'
@@ -55,6 +56,7 @@ export default function App() {
           <Route path=":guildId/moderation/settings" element={<DashboardModSettings />} />
           <Route path=":guildId/logging" element={<DashboardLogging />} />
           <Route path=":guildId/automod" element={<DashboardAutomod />} />
+          <Route path=":guildId/security" element={<DashboardSecurity />} />
           <Route path=":guildId/appeals" element={<DashboardAppeals />} />
         </Route>
         <Route path="*" element={<NotFound />} />
