@@ -1,5 +1,4 @@
 import { useSearchParams } from 'react-router-dom'
-import { GlowMark } from '../components/GlowMark'
 import { WaitlistForm } from '../components/WaitlistForm'
 import { PRODUCTS } from '../data/products'
 import type { Product } from '../data/products'
@@ -16,7 +15,6 @@ export function Waitlist() {
     <section className="page-head page-head--split">
       <div className="container split">
         <div>
-          <p className="eyebrow">Waitlist</p>
           <h1>Be first in line.</h1>
           <p className="lead">
             Tell us where to reach you and what you care about. We will email you when something is ready.
@@ -28,7 +26,6 @@ export function Waitlist() {
         </div>
 
         <aside className="split__aside" aria-label="What to expect">
-          <GlowMark size={170} />
           <ul className="expect">
             <li>
               <strong>Only real news.</strong> We will only write when there is something to share.

@@ -10,7 +10,7 @@ export function Footer() {
       <div className="container footer__grid">
         <div className="footer__brand">
           <img src="/brand/jr-logo.png" alt="JR." width="48" height="48" />
-          <p>Software that makes life better, for developers, businesses and everyday people.</p>
+          <p>We make our own software for developers, businesses and everyday people.</p>
           <ul className="footer__social" aria-label="JR. on social media">
             {SOCIALS.map((s) => (
               <li key={s.id}>

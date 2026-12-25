@@ -1,35 +1,4 @@
-.pw { --accent: var(--brand); position: relative; perspective: 1200px; font-size: 0.82rem; }
-
-.pw__glow {
-  position: absolute;
-  inset: 4% 2%;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 42%, transparent), transparent 75%);
-  filter: blur(28px);
-  opacity: 0.75;
-  transition: background 0.5s ease;
-}
-
-.pw__tilt {
-  position: relative;
-  padding: 1px;
-  border-radius: 17px;
-  overflow: hidden;
-  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
-  box-shadow: 0 30px 60px rgb(0 0 0 / 0.5);
-}
-/* A slow light that travels around the window edge. */
-.pw__edge {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 220%;
-  aspect-ratio: 1;
-  margin: -110% 0 0 -110%;
-  background: conic-gradient(from 0deg, transparent 0 62%, color-mix(in srgb, var(--accent) 85%, #fff) 80%, transparent 96%);
-  animation: pw-spin 7s linear infinite;
-}
-.pw__tilt::after { content: ''; position: absolute; inset: 0; border-radius: inherit; border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--line-2)); pointer-events: none; }
-@keyframes pw-spin { to { transform: rotate(360deg); } }
+.pw { --accent: var(--brand); position: relative; font-size: 0.82rem; }
 
 .pw__window {
   position: relative;
@@ -37,11 +6,14 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border-radius: 16px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-lg);
   background: #0c0c14;
+  box-shadow: 10px 10px 0 var(--accent);
+  transition: box-shadow 0.3s ease;
 }
 
-.pw__bar-top { display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: #11111b; border-bottom: 1px solid var(--line); }
+.pw__bar-top { display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: #150d27; border-bottom: 1px solid var(--line); }
 .pw__dots { display: flex; gap: 6px; width: 54px; }
 .pw__dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--line-2); }
 .pw__title { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--muted); font-weight: 700; font-size: 0.78rem; }
@@ -54,8 +26,7 @@
 .pw-r { animation: pw-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 70ms + 120ms); }
 @keyframes pw-in { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }
 
-.pw__sheen { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at var(--sx, 30%) var(--sy, 0%), rgb(255 255 255 / 0.06), transparent 55%); }
-.pw__note { margin-top: 14px; text-align: center; font-size: 0.8rem; color: var(--dim); }
+.pw__note { margin-top: 26px; font-size: 0.8rem; color: var(--dim); }
 
 /* ---------- Editors (Juno, Forge) ---------- */
 .pw__ide { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
@@ -81,7 +52,7 @@
 
 .pw__forge { flex: 1; min-height: 0; display: grid; grid-template-columns: 116px 1fr; }
 .pw__tree { display: flex; flex-direction: column; gap: 2px; padding: 12px 8px; background: #0f0f18; border-right: 1px solid var(--line); }
-.pw__tree small { padding: 0 8px 6px; font-size: 0.64rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); }
+.pw__tree small { padding: 0 8px 6px; font-size: 0.68rem; color: var(--dim); }
 .pw__tree span { padding: 5px 8px; border-radius: 6px; font-size: 0.76rem; color: var(--muted); }
 .pw__tree .is-active { background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--text); }
 
@@ -117,7 +88,7 @@
 .pw__server strong { display: block; color: var(--text); font-size: 0.82rem; }
 .pw__server svg { color: var(--accent); width: 64px; height: 24px; }
 .pw__cpu { text-align: right; }
-.pw__live { width: 8px; height: 8px; border-radius: 50%; background: #34d58a; box-shadow: 0 0 10px #34d58a; }
+.pw__live { width: 8px; height: 8px; border-radius: 50%; background: #34d58a;  }
 
 /* ---------- Browser start page (Moka) ---------- */
 .pw__moka { flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 10px 14px 14px; }
@@ -150,6 +121,4 @@
 
 @media (prefers-reduced-motion: reduce) {
   .pw-r { animation: none; }
-  .pw__edge { animation: none; opacity: 0.5; }
-  .pw__tilt { transition: none; }
 }

@@ -2,9 +2,7 @@
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgb(11 11 16 / 0.82);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+  background: var(--bg);
   border-bottom: 1px solid var(--line);
 }
 
@@ -16,36 +14,20 @@
 }
 
 .nav__brand { display: inline-flex; margin-right: 20px; }
-.nav__brand img { width: 44px; height: 44px; transition: transform 0.25s ease; }
-.nav__brand:hover img { transform: rotate(-6deg) scale(1.06); }
+.nav__brand img { width: 40px; height: 40px; }
 
 .nav__links { display: flex; align-items: center; gap: 4px; }
 .nav__links a:not(.btn) {
   position: relative;
   padding: 8px 14px;
-  border-radius: 10px;
+  border-radius: var(--radius);
   color: var(--muted);
-  font-weight: 700;
+  font-weight: 600;
   text-decoration: none;
   transition: color 0.2s ease, background-color 0.2s ease;
 }
-.nav__links a:not(.btn)::after {
-  content: '';
-  position: absolute;
-  left: 14px;
-  right: 14px;
-  bottom: 2px;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--brand);
-  box-shadow: 0 0 10px var(--brand);
-  transform: scaleX(0);
-  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
 .nav__links a:not(.btn):hover { color: var(--text); }
-.nav__links a:not(.btn):hover::after,
-.nav__links a.is-active::after { transform: scaleX(1); }
-.nav__links a.is-active { color: var(--text); }
+.nav__links a.is-active { color: var(--text); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; text-decoration-color: var(--brand); }
 
 .nav__right { margin-left: auto; display: flex; align-items: center; gap: 10px; }
 .nav__cta-mobile, .nav__toggle { display: none; }
@@ -59,7 +41,7 @@
   gap: 6px;
   padding: 0;
   border: 1px solid var(--line-2);
-  border-radius: 12px;
+  border-radius: var(--radius);
   background: transparent;
   cursor: pointer;
 }

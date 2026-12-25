@@ -1,5 +1,4 @@
-import { useRef } from 'react'
-import type { CSSProperties, PointerEvent, ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import type { Product } from '../data/products'
 import './ProductWindow.css'
 
@@ -189,42 +188,20 @@ const SCREENS: Record<Product['id'], () => ReactNode> = {
   moka: () => <MokaScreen />,
 }
 
-/** A concept screen for one product in a window that tilts toward the pointer. */
+/** A concept screen for one product, drawn as a plain app window. */
 export function ProductWindow({ product, label = true }: { product: Product; label?: boolean }) {
-  const tiltRef = useRef<HTMLDivElement | null>(null)
-
-  const onMove = (e: PointerEvent<HTMLDivElement>) => {
-    const el = tiltRef.current
-    if (!el || e.pointerType !== 'mouse') return
-    const b = e.currentTarget.getBoundingClientRect()
-    const px = (e.clientX - b.left) / b.width - 0.5
-    const py = (e.clientY - b.top) / b.height - 0.5
-    el.style.transform = `rotateX(${-py * 9}deg) rotateY(${px * 12}deg)`
-    el.style.setProperty('--sx', `${50 + px * 80}%`)
-    el.style.setProperty('--sy', `${50 + py * 80}%`)
-  }
-  const onLeave = () => {
-    const el = tiltRef.current
-    if (el) el.style.transform = ''
-  }
-
   return (
-    <div className="pw" style={{ '--accent': product.accent } as CSSProperties} onPointerMove={onMove} onPointerLeave={onLeave}>
-      <div className="pw__glow" aria-hidden="true" />
-      <div className="pw__tilt" ref={tiltRef}>
-        <div className="pw__edge" aria-hidden="true" />
-        <div className="pw__window" role="img" aria-label={`Concept preview of ${product.name}`}>
-          <div className="pw__bar-top">
-            <span className="pw__dots" aria-hidden="true"><i /><i /><i /></span>
-            <span className="pw__title">
-              <img src={product.logo} alt="" width="16" height="16" />
-              {product.name}
-            </span>
-            <span className="pw__spacer" />
-          </div>
-          <div className="pw__body" key={product.id}>{SCREENS[product.id]()}</div>
-          <span className="pw__sheen" aria-hidden="true" />
+    <div className="pw" style={{ '--accent': product.accent } as CSSProperties}>
+      <div className="pw__window" role="img" aria-label={`Concept preview of ${product.name}`}>
+        <div className="pw__bar-top">
+          <span className="pw__dots" aria-hidden="true"><i /><i /><i /></span>
+          <span className="pw__title">
+            <img src={product.logo} alt="" width="16" height="16" />
+            {product.name}
+          </span>
+          <span className="pw__spacer" />
         </div>
+        <div className="pw__body" key={product.id}>{SCREENS[product.id]()}</div>
       </div>
       {label && <p className="pw__note">Concept preview. Not a final design.</p>}
     </div>

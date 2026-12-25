@@ -11,7 +11,6 @@ export function Pricing() {
     <>
       <section className="page-head">
         <div className="container">
-          <p className="eyebrow">Pricing</p>
           <h1>No prices yet, and that is on purpose.</h1>
           <p className="lead">
             Nothing from JR. is for sale yet, so we would rather not guess. When a product launches, its

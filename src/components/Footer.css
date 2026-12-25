@@ -1,5 +1,4 @@
-.footer { position: relative; margin-top: clamp(40px, 6vw, 80px); border-top: 1px solid var(--line); background: var(--bg-2); }
-.footer::before { content: ''; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: linear-gradient(90deg, transparent, var(--brand), transparent); opacity: 0.7; }
+.footer { position: relative; border-top: 1px solid var(--line); background: var(--bg-2); }
 
 .footer__grid {
   display: grid;
@@ -17,19 +16,18 @@
   width: 42px;
   height: 42px;
   border: 1px solid var(--line-2);
-  border-radius: 50%;
+  border-radius: var(--radius);
   color: var(--muted);
-  transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  transition: color 0.15s ease, border-color 0.15s ease;
 }
-.footer__social a:hover { color: var(--text); border-color: var(--dim); transform: translateY(-2px); }
+.footer__social a:hover { color: var(--text); border-color: var(--text); }
 
 .footer__title {
   margin-bottom: 16px;
   font-family: var(--font-body);
-  font-size: 0.8rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--dim);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
 }
 .footer li { margin-bottom: 10px; }
 .footer nav a { color: var(--muted); text-decoration: none; transition: color 0.2s ease; }

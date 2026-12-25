@@ -13,7 +13,6 @@ export function Products() {
     <>
       <section className="page-head">
         <div className="container">
-          <p className="eyebrow">Products</p>
           <h1>Five products, one idea.</h1>
           <p className="lead">
             A programming language, an AI assistant, a code editor, cloud servers and a private browser.
@@ -22,7 +21,6 @@ export function Products() {
           <nav className="jump" aria-label="Jump to a product">
             {PRODUCTS.map((p) => (
               <a key={p.id} href={`#${p.id}`} style={{ '--accent': p.accent } as CSSProperties}>
-                <i aria-hidden="true" />
                 {p.name}
               </a>
             ))}
@@ -31,8 +29,8 @@ export function Products() {
       </section>
 
       <div className="container showcase">
-        {PRODUCTS.map((p, i) => (
-          <Reveal as="article" key={p.id} className={`showcase__row ${i % 2 ? 'is-flipped' : ''}`}>
+        {PRODUCTS.map((p) => (
+          <Reveal as="article" key={p.id} className={`showcase__row`}>
             <div id={p.id} className="showcase__anchor" />
             <div className="showcase__stage">
               <ProductWindow product={p} />
@@ -44,18 +42,12 @@ export function Products() {
               <p>{p.description}</p>
               <ul className="checklist">
                 {p.points.map((pt) => (
-                  <li key={pt}>
-                    <i style={{ background: p.accent }} aria-hidden="true" />
-                    {pt}
-                  </li>
+                  <li key={pt}>{pt}</li>
                 ))}
               </ul>
-              <div className="showcase__meta">
-                <span className="status">{p.status}</span>
-                {p.audiences.map((a) => (
-                  <span key={a} className="chip">For {a.toLowerCase()}</span>
-                ))}
-              </div>
+              <p className="showcase__meta">
+                {p.status}, for {p.audiences.map((a) => a.toLowerCase()).join(' and ')}.
+              </p>
               <Link className="btn btn-ghost" to={`/waitlist?interest=${p.id}`}>
                 Notify me about {p.name}
               </Link>

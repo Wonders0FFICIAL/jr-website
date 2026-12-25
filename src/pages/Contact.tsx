@@ -11,7 +11,6 @@ export function Contact() {
     <section className="page-head page-head--split">
       <div className="container split">
         <div>
-          <p className="eyebrow">Contact</p>
           <h1>Say hello.</h1>
           <p className="lead">
             Questions, feedback, partnerships or press. Send a message and we will reply by email.

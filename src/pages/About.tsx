@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import { Icon } from '../components/Icon'
 import { ProductMark } from '../components/ProductMark'
@@ -14,7 +15,6 @@ export function About() {
     <>
       <section className="page-head">
         <div className="container">
-          <p className="eyebrow">About</p>
           <h1>We make software that makes life better.</h1>
           <p className="lead">
             JR. is a software company. We design and build our own tools for developers, businesses and
@@ -47,22 +47,22 @@ export function About() {
         </div>
       </section>
 
-      <section className="section section--tint">
+      <section className="section">
         <div className="container">
           <Reveal className="section__head">
-            <p className="eyebrow">Who we build for</p>
             <h2>Developers, businesses and everyone else.</h2>
           </Reveal>
           <div className="audience-grid">
-            {AUDIENCES.map((a, i) => (
-              <Reveal key={a.id} delay={i * 80} className="audience-card">
+            {AUDIENCES.map((a) => (
+              <Reveal key={a.id} className="audience-card">
                 <h3>{a.title}</h3>
                 <p>{a.blurb}</p>
                 <ul className="audience-card__products" aria-label={`Products for ${a.title.toLowerCase()}`}>
                   {a.products.map((id) => (
                     <li key={id}>
-                      <ProductMark product={PRODUCT_BY_ID[id]} size={34} />
-                      <span>{PRODUCT_BY_ID[id].name}</span>
+                      <Link to={{ pathname: '/products', hash: `#${id}` }} style={{ '--accent': PRODUCT_BY_ID[id].accent } as CSSProperties}>
+                        {PRODUCT_BY_ID[id].name}
+                      </Link>
                     </li>
                   ))}
                 </ul>
@@ -75,13 +75,11 @@ export function About() {
       <section className="section">
         <div className="container">
           <Reveal className="section__head">
-            <p className="eyebrow">How we think</p>
             <h2>Three things we hold on to.</h2>
           </Reveal>
           <ol className="principles">
-            {PRINCIPLES.map((p, i) => (
-              <Reveal as="li" key={p.title} delay={i * 80} className="principle">
-                <span className="principle__num" aria-hidden="true">0{i + 1}</span>
+            {PRINCIPLES.map((p) => (
+              <Reveal as="li" key={p.title} className="principle">
                 <h3>{p.title}</h3>
                 <p>{p.body}</p>
               </Reveal>

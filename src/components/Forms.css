@@ -16,7 +16,7 @@
   padding: 13px 16px;
   border: 1px solid var(--line-2);
   border-radius: var(--radius);
-  background: var(--bg-2);
+  background: var(--bg);
   color: var(--text);
   font: inherit;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
@@ -30,7 +30,7 @@
 .field textarea:focus {
   outline: none;
   border-color: var(--brand-soft);
-  box-shadow: 0 0 0 3px rgb(148 132 255 / 0.25);
+  box-shadow: 0 0 0 2px var(--brand-soft);
 }
 .field input[aria-invalid='true'] { border-color: #ff7a90; }
 
@@ -51,7 +51,7 @@
   gap: 9px;
   padding: 9px 16px;
   border: 1px solid var(--line-2);
-  border-radius: 99px;
+  border-radius: var(--radius);
   font-size: 0.95rem;
   color: var(--muted);
   transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
@@ -60,7 +60,7 @@
 .choice:hover span { border-color: var(--dim); color: var(--text); }
 .choice input:checked + span {
   border-color: var(--brand-soft);
-  background: rgb(81 54 213 / 0.22);
+  background: var(--surface-2);
   color: var(--text);
 }
 .choice input:focus-visible + span { outline: 2px solid var(--brand-soft); outline-offset: 2px; }
