@@ -13,15 +13,15 @@
 }
 
 :root {
-  --bg: #170d2b;
-  --bg-2: #1d1136;
-  --surface: #241645;
-  --surface-2: #2d1c55;
-  --line: rgb(255 255 255 / 0.12);
-  --line-2: rgb(255 255 255 / 0.24);
-  --text: #f4f0fc;
-  --muted: #bbb0d6;
-  --dim: #8c80b0;
+  --bg: #0b0b0e;
+  --bg-2: #121216;
+  --surface: #17171c;
+  --surface-2: #202027;
+  --line: #26262e;
+  --line-2: #3a3a46;
+  --text: #f4f4f7;
+  --muted: #a6a6b6;
+  --dim: #74748a;
 
   --brand: #8b3dff;
   --brand-soft: #c9a9ff;
@@ -178,7 +178,7 @@ img { display: block; max-width: 100%; }
   display: inline-grid;
   place-items: center;
   flex: none;
-  background: #120a24;
+  background: #0b0b0e;
   border: 1px solid var(--line-2);
   overflow: hidden;
 }

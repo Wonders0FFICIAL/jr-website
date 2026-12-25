@@ -145,7 +145,7 @@ function LapisScreen() {
 }
 
 function MokaScreen() {
-  const tiles = ['Mail', 'Maps', 'Notes', 'News']
+  const tiles = ['Mail', 'Docs', 'Photos', 'Tasks']
   const week = [38, 52, 44, 66, 58, 72, 49]
   return (
     <div className="pw__moka">

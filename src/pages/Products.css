@@ -8,12 +8,12 @@
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  align-items: center;
+  align-items: start;
   gap: clamp(28px, 6vw, 88px);
   padding: clamp(44px, 6vw, 80px) 0;
   border-top: 1px solid var(--line-2);
 }
-.showcase__row .showcase__stage { padding: 0 10px 10px 0; }
+.showcase__row .showcase__stage { padding: 0 10px 0 0; }
 
 .showcase__anchor { position: absolute; top: -90px; left: 0; height: 1px; width: 1px; pointer-events: none; }
 

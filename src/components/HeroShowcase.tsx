@@ -27,7 +27,7 @@ export function HeroShowcase() {
           </button>
         ))}
         <p className="hshow__detail" aria-live="polite">
-          {product.tagline}{' '}
+          <span>{product.tagline}</span>
           <Link to={{ pathname: '/products', hash: `#${product.id}` }} className="text-link">
             About {product.name}
           </Link>
