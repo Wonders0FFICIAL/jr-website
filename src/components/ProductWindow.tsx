@@ -196,7 +196,7 @@ export function ProductWindow({ product, label = true }: { product: Product; lab
         <div className="pw__bar-top">
           <span className="pw__dots" aria-hidden="true"><i /><i /><i /></span>
           <span className="pw__title">
-            <img src={product.logo} alt="" width="16" height="16" />
+            <img src={product.logo} alt="" width="16" height="16" decoding="sync" />
             {product.name}
           </span>
           <span className="pw__spacer" />

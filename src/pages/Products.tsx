@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
+import { ProductMark } from '../components/ProductMark'
 import { ProductWindow } from '../components/ProductWindow'
 import { Reveal } from '../components/Reveal'
 import { PRODUCTS } from '../data/products'
@@ -13,14 +14,15 @@ export function Products() {
     <>
       <section className="page-head">
         <div className="container">
-          <h1>Five products, one idea.</h1>
+          <h1>Five tools in the works.</h1>
           <p className="lead">
             A programming language, an AI assistant, a code editor, cloud servers and a private browser.
-            Everything here is in development, so details may change before launch.
+            All five are still in development, so details may change before launch.
           </p>
           <nav className="jump" aria-label="Jump to a product">
             {PRODUCTS.map((p) => (
               <a key={p.id} href={`#${p.id}`} style={{ '--accent': p.accent } as CSSProperties}>
+                <ProductMark product={p} size={28} />
                 {p.name}
               </a>
             ))}
@@ -36,6 +38,7 @@ export function Products() {
               <ProductWindow product={p} />
             </div>
             <div className="showcase__body">
+              <ProductMark product={p} size={56} />
               <p className="eyebrow" style={{ color: p.accent }}>{p.category}</p>
               <h2>{p.name}</h2>
               <p className="showcase__tag">{p.tagline}</p>
@@ -49,7 +52,7 @@ export function Products() {
                 {p.status}, for {p.audiences.map((a) => a.toLowerCase()).join(' and ')}.
               </p>
               <Link className="btn btn-ghost" to={`/waitlist?interest=${p.id}`}>
-                Notify me about {p.name}
+                Get updates on {p.name}
               </Link>
             </div>
           </Reveal>

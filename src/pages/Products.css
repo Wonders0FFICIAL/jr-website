@@ -1,5 +1,5 @@
 .jump { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 32px; }
-.jump a { font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.jump a { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 3px; text-underline-offset: 6px; }
 .jump a:hover { text-decoration-thickness: 5px; }
 
 .showcase { padding-bottom: clamp(24px, 4vw, 48px); }
@@ -17,6 +17,7 @@
 
 .showcase__anchor { position: absolute; top: -90px; left: 0; height: 1px; width: 1px; pointer-events: none; }
 
+.showcase__body .mark { margin-bottom: 20px; }
 .showcase__body h2 { margin-bottom: 8px; font-size: clamp(2.4rem, 5vw, 4rem); }
 .showcase__tag { margin-bottom: 14px; font-family: var(--font-display); font-weight: 600; font-size: 1.2rem; }
 .showcase__body > p:not(.eyebrow):not(.showcase__tag):not(.showcase__meta) { max-width: 46ch; color: var(--muted); }

@@ -1,13 +1,21 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import { PRODUCTS } from '../data/products'
+import { ProductMark } from './ProductMark'
 import { ProductWindow } from './ProductWindow'
 import './HeroShowcase.css'
 
 export function HeroShowcase() {
   const [index, setIndex] = useState(0)
   const product = PRODUCTS[index]
+
+  useEffect(() => {
+    PRODUCTS.forEach((p) => {
+      const img = new Image()
+      img.src = p.logo
+    })
+  }, [])
 
   return (
     <div className="hshow" style={{ '--accent': product.accent } as CSSProperties}>
@@ -22,6 +30,7 @@ export function HeroShowcase() {
             style={{ '--row': p.accent } as CSSProperties}
             onClick={() => setIndex(i)}
           >
+            <ProductMark product={p} size={36} />
             <span className="hshow__name">{p.name}</span>
             <span className="hshow__cat">{p.category}</span>
           </button>

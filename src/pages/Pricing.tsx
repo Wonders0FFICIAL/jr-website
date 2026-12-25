@@ -13,8 +13,8 @@ export function Pricing() {
         <div className="container">
           <h1>No prices yet, and that is on purpose.</h1>
           <p className="lead">
-            Nothing from JR. is for sale yet, so we would rather not guess. When a product launches, its
-            pricing will be published here.
+            Nothing from JR. is for sale yet, so we are not going to guess. Each product's pricing will be
+            posted here when it launches.
           </p>
         </div>
       </section>
@@ -28,13 +28,13 @@ export function Pricing() {
                 <strong>{p.name}</strong>
                 <span>{p.category}</span>
               </div>
-              <span className="chip">Pricing announced at launch</span>
+              <span className="chip">Announced at launch</span>
             </li>
           ))}
         </ul>
 
         <div className="note">
-          <p>Want to hear when pricing is announced?</p>
+          <p>Want an email when pricing is announced?</p>
           <Link className="btn btn-primary" to="/waitlist">
             Join the waitlist
           </Link>

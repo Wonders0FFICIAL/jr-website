@@ -37,7 +37,7 @@ export const PRODUCTS: Product[] = [
     id: 'avery',
     name: 'Avery',
     category: 'AI assistant',
-    tagline: 'Intelligence that works with you.',
+    tagline: 'An assistant that remembers how you work.',
     description:
       'An AI assistant for research, writing, code and data analysis, with memory that learns how you like to work.',
     points: [
@@ -54,7 +54,7 @@ export const PRODUCTS: Product[] = [
     id: 'forge',
     name: 'Forge',
     category: 'Code editor',
-    tagline: 'The IDE that ships with you.',
+    tagline: 'A code editor that knows your whole project.',
     description:
       'An AI-native code editor for the web, with project-wide context for autocomplete, refactoring and debugging.',
     points: [
@@ -71,7 +71,7 @@ export const PRODUCTS: Product[] = [
     id: 'lapis',
     name: 'Lapis',
     category: 'Cloud servers',
-    tagline: 'Your server. Your rules.',
+    tagline: 'Servers you control, down to root.',
     description:
       'Raw, dedicated compute in seconds: full root-access virtual servers with private networking, snapshots and live monitoring.',
     points: [
@@ -112,34 +112,34 @@ export const AUDIENCES: { id: Audience; title: string; blurb: string; products: 
   {
     id: 'Developers',
     title: 'Developers',
-    blurb: 'Languages, editors and servers that stay out of your way.',
+    blurb: 'A language, an editor and servers for writing, building and running code.',
     products: ['juno', 'forge', 'lapis'],
   },
   {
     id: 'Businesses',
     title: 'Businesses',
-    blurb: 'Infrastructure and intelligence you can build on.',
+    blurb: 'Servers to host on and an assistant your team can lean on.',
     products: ['lapis', 'avery'],
   },
   {
     id: 'Everyone',
     title: 'Everyone',
-    blurb: 'Everyday tools that are simple, private and fast.',
+    blurb: 'Everyday software that is private, fast and easy to pick up.',
     products: ['moka', 'avery'],
   },
 ]
 
 export const PRINCIPLES = [
   {
-    title: 'Clear by design',
-    body: 'Software should stay understandable as it grows more powerful. We favour good primitives and honest interfaces over layers of hidden complexity.',
+    title: 'Keep it clear',
+    body: 'Software should stay understandable as it gets more capable. We pick simple building blocks and honest interfaces over hidden complexity.',
   },
   {
-    title: 'Powerful, not complicated',
-    body: 'Capable tools should not need a manual to get started. We build for people first and the technology second.',
+    title: 'Start with the person',
+    body: 'A capable tool should not need a manual. We design for the person using it first and the technology second.',
   },
   {
-    title: 'Made to last',
-    body: 'We care about software that is still useful years after the novelty wears off.',
+    title: 'Build for years, not launch day',
+    body: 'We want software that is still useful long after the novelty wears off.',
   },
 ] as const

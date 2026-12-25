@@ -20,25 +20,25 @@
 .principles-layout h2 { font-size: clamp(2rem, 4.2vw, 3.2rem); }
 .principles-layout .principle { grid-template-columns: 1fr; gap: 8px; }
 
-.cta { padding: clamp(56px, 8vw, 104px) 0; background: var(--brand); color: #fff; }
-.cta__inner {
+.cta { padding: clamp(24px, 4vw, 48px) 0 clamp(64px, 9vw, 120px); }
+.cta__panel {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(28px, 6vw, 96px);
-  align-items: end;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(28px, 6vw, 88px);
+  align-items: center;
+  padding: clamp(28px, 5vw, 64px);
+  border: 1px solid var(--brand-line);
+  border-radius: var(--radius-lg);
+  background: #1a0f33;
 }
-.cta h2 { font-size: clamp(2.2rem, 5vw, 4rem); }
-.cta p { max-width: 44ch; margin-bottom: 26px; font-size: 1.1rem; color: #f0e6ff; }
-.cta .btn-primary { background: #fff; color: #2a0d66; }
-.cta .btn-primary:hover:not(:disabled) { background: #f0e6ff; }
-.cta .field input { background: #fff; color: #1a0f33; border-color: #fff; }
-.cta .field input::placeholder { color: #6d5a9a; }
-.cta .field label { color: #fff; }
-.cta .form__error { color: #fff; }
-.cta .form-done h3, .cta .form-done p { color: #fff; }
-.cta :focus-visible { outline-color: #fff; }
+.cta__marks { display: flex; gap: 10px; margin-bottom: 28px; }
+.cta h2 { max-width: 16ch; margin-bottom: 14px; font-size: clamp(2rem, 4.4vw, 3.4rem); }
+.cta__copy p { max-width: 42ch; color: #c9bde6; }
+.cta .btn-primary { background: var(--brand); color: #fff; }
+.cta .btn-primary:hover:not(:disabled) { background: #9d5cff; }
+.cta .field input { background: #0f081f; border-color: #4a3585; color: var(--text); }
+.cta .field input::placeholder { color: #8a7bb0; }
 
 @media (max-width: 900px) {
-  .hero__top, .principles-layout, .cta__inner { grid-template-columns: 1fr; }
-  .cta__inner { align-items: start; }
+  .hero__top, .principles-layout, .cta__panel { grid-template-columns: 1fr; }
 }
