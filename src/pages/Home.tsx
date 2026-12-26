@@ -1,20 +1,23 @@
+import { useState } from 'react'
+import type { CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import { HeroShowcase } from '../components/HeroShowcase'
 import { Audiences } from '../components/Audiences'
 import { WaitlistPanel } from '../components/WaitlistPanel'
-import { PRINCIPLES } from '../data/products'
+import { PRINCIPLES, PRODUCTS } from '../data/products'
 import { usePageMeta } from '../hooks/usePageMeta'
 import './Home.css'
 
 export function Home() {
   usePageMeta('/')
+  const [index, setIndex] = useState(0)
 
   return (
     <>
-      <section className="hero">
+      <section className="hero" style={{ '--hero': PRODUCTS[index].accent } as CSSProperties}>
         <div className="container">
           <div className="hero__top">
-            <h1>We make our own software.</h1>
+            <h1>We make our own software<span className="hero__dot">.</span></h1>
             <div className="hero__side">
               <p className="lead">
                 JR. builds software for developers, businesses and everyday people. Five tools are in
@@ -30,8 +33,8 @@ export function Home() {
               </div>
             </div>
           </div>
-          <HeroShowcase />
-          <p className="hero__note">Screens are concepts, not final designs.</p>
+          <HeroShowcase index={index} onSelect={setIndex} />
+          <p className="hero__note">Click around inside the window. Screens are concepts, not final designs.</p>
         </div>
       </section>
 

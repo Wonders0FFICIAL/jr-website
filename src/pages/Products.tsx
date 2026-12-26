@@ -30,17 +30,18 @@ export function Products() {
         </div>
       </section>
 
-      <div className="container showcase">
+      <div className="showcase">
         {PRODUCTS.map((p) => (
-          <Reveal as="article" key={p.id} className={`showcase__row`}>
+          <Reveal as="article" key={p.id} className={`showcase__band showcase__band--${p.id}`}>
             <div id={p.id} className="showcase__anchor" />
+            <div className="container showcase__row" style={{ '--accent': p.accent } as CSSProperties}>
             <div className="showcase__stage">
               <ProductWindow product={p} />
             </div>
             <div className="showcase__body">
-              <ProductMark product={p} size={56} />
-              <p className="eyebrow" style={{ color: p.accent }}>{p.category}</p>
+              <ProductMark product={p} size={112} />
               <h2>{p.name}</h2>
+              <p className="eyebrow" style={{ color: p.accent }}>{p.category}</p>
               <p className="showcase__tag">{p.tagline}</p>
               <p>{p.description}</p>
               <ul className="checklist">
@@ -54,6 +55,7 @@ export function Products() {
               <Link className="btn btn-ghost" to={`/waitlist?interest=${p.id}`}>
                 Get updates on {p.name}
               </Link>
+            </div>
             </div>
           </Reveal>
         ))}

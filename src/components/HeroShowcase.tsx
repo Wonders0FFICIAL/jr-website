@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import type { CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import { PRODUCTS } from '../data/products'
@@ -6,8 +6,9 @@ import { ProductMark } from './ProductMark'
 import { ProductWindow } from './ProductWindow'
 import './HeroShowcase.css'
 
-export function HeroShowcase() {
-  const [index, setIndex] = useState(0)
+type Props = { index: number; onSelect: (i: number) => void }
+
+export function HeroShowcase({ index, onSelect }: Props) {
   const product = PRODUCTS[index]
 
   useEffect(() => {
@@ -28,7 +29,7 @@ export function HeroShowcase() {
             aria-selected={i === index}
             className={`hshow__row${i === index ? ' is-active' : ''}`}
             style={{ '--row': p.accent } as CSSProperties}
-            onClick={() => setIndex(i)}
+            onClick={() => onSelect(i)}
           >
             <ProductMark product={p} size={36} />
             <span className="hshow__name">{p.name}</span>

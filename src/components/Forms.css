@@ -83,17 +83,10 @@
   padding: 28px 8px;
   text-align: left;
 }
-.form-done__icon {
-  display: inline-grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  margin-bottom: 16px;
-  border-radius: 50%;
-  background: rgb(25 212 123 / 0.15);
-  color: #19d47b;
-  font-weight: 700;
-}
+.pop { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+.pop li { animation: pop 0.45s cubic-bezier(0.3, 1.7, 0.5, 1) both; }
+@keyframes pop { from { opacity: 0; transform: translateY(14px) scale(0.4); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .pop li { animation: none; } }
 .form-done h3 { margin-bottom: 8px; font-size: 1.5rem; }
 .form-done p { color: var(--muted); }
 

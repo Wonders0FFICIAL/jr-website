@@ -1,5 +1,9 @@
 .hero { padding: clamp(48px, 7vw, 96px) 0 clamp(8px, 2vw, 24px); }
 
+.hero__dot { color: var(--hero); transition: color 0.3s ease; }
+.hero .hero__actions .btn-primary { background: var(--hero); color: #0b0b10; transition: background-color 0.3s ease, filter 0.15s ease; }
+.hero .hero__actions .btn-primary:hover { filter: brightness(1.15); }
+
 .hero__top {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);

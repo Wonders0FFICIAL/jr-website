@@ -1,5 +1,5 @@
 export const SITE_URL = 'https://jrofficial.org'
-export const SITE_TAGLINE = 'Software that makes life better'
+export const SITE_TAGLINE = 'We make our own software'
 
 export type SeoEntry = { title: string | null; description: string }
 
@@ -31,6 +31,10 @@ export const SEO = {
   '/contact': {
     title: 'Contact',
     description: 'Get in touch with JR. by message, or find us on Discord, GitHub, X, YouTube, Instagram and Reddit.',
+  },
+  '/updates': {
+    title: 'Updates',
+    description: 'Short notes on what JR. is building, newest first.',
   },
   '/privacy': {
     title: 'Privacy policy',
