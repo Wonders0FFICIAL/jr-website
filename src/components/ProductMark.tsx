@@ -5,7 +5,7 @@ import type { Product } from '../data/products'
 export function ProductMark({ product, size = 48 }: { product: Product; size?: number }) {
   const style = { width: size, height: size, borderRadius: size * 0.26 } as CSSProperties
   return (
-    <span className={product.id === 'forge' ? 'mark mark--full' : 'mark'} style={style} aria-hidden="true">
+    <span className={product.id === 'moka' ? 'mark' : 'mark mark--full'} style={style} aria-hidden="true">
       <img src={product.logo} alt="" width={size} height={size} decoding="sync" />
     </span>
   )
