@@ -5,6 +5,7 @@ import { PRODUCTS } from '../data/products'
 import type { Product } from '../data/products'
 import { WAITLIST_ENDPOINT } from '../data/site'
 import { EMAIL_RE, useFormSubmit } from '../hooks/useFormSubmit'
+import { ProductMark } from './ProductMark'
 import './Forms.css'
 
 const ROLES = ['Developer', 'Business owner', 'Everyday user'] as const
@@ -47,9 +48,16 @@ export function WaitlistForm({ variant = 'full', initialInterests = [] }: Props)
   }
 
   if (status === 'sent') {
+    const picked = PRODUCTS.filter((p) => !interests.length || interests.includes(p.id))
     return (
       <div className="form-done" role="status">
-        <span className="form-done__icon" aria-hidden="true">✓</span>
+        <ul className="pop" aria-hidden="true">
+          {picked.map((p, i) => (
+            <li key={p.id} style={{ animationDelay: `${i * 110}ms` }}>
+              <ProductMark product={p} size={52} />
+            </li>
+          ))}
+        </ul>
         <h3>You are on the list.</h3>
         <p>Thanks for joining. We will email you when there is something to share.</p>
       </div>

@@ -10,7 +10,7 @@ export function Footer() {
       <div className="container footer__grid">
         <div className="footer__brand">
           <img src="/brand/jr-logo.png" alt="JR." width="48" height="48" />
-          <p>Software that makes life better, for developers, businesses and everyday people.</p>
+          <p>We make our own software for developers, businesses and everyday people.</p>
           <ul className="footer__social" aria-label="JR. on social media">
             {SOCIALS.map((s) => (
               <li key={s.id}>
@@ -37,6 +37,7 @@ export function Footer() {
           <h2 className="footer__title">Company</h2>
           <ul>
             <li><Link to="/about">About</Link></li>
+            <li><Link to="/updates">Updates</Link></li>
             <li><Link to="/pricing">Pricing</Link></li>
             <li><Link to="/waitlist">Waitlist</Link></li>
             <li><Link to="/contact">Contact</Link></li>
@@ -48,10 +49,6 @@ export function Footer() {
           <ul>
             <li><Link to="/privacy">Privacy</Link></li>
             <li><Link to="/terms">Terms</Link></li>
-            <li><Link to="/nook">Nook</Link></li>
-            <li><Link to="/nook/dashboard">Nook dashboard</Link></li>
-            <li><Link to="/nook/privacy">Nook privacy</Link></li>
-            <li><Link to="/nook/terms">Nook terms</Link></li>
             <li>
               <a href={DONATE.href} target="_blank" rel="noopener noreferrer">
                 {DONATE.label}

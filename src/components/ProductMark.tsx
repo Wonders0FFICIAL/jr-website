@@ -6,7 +6,7 @@ export function ProductMark({ product, size = 48 }: { product: Product; size?: n
   const style = { width: size, height: size, borderRadius: size * 0.26 } as CSSProperties
   return (
     <span className="mark" style={style} aria-hidden="true">
-      <img src={product.logo} alt="" width={size} height={size} loading="lazy" />
+      <img src={product.logo} alt="" width={size} height={size} decoding="sync" />
     </span>
   )
 }

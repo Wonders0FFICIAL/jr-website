@@ -10,6 +10,7 @@ import { Privacy } from './pages/Privacy'
 import { Terms } from './pages/Terms'
 import { NookPrivacy } from './pages/NookPrivacy'
 import { NookTerms } from './pages/NookTerms'
+import { Updates } from './pages/Updates'
 import { NotFound } from './pages/NotFound'
 import { DashboardRoot } from './dashboard/DashboardRoot'
 import { DashboardHome } from './dashboard/DashboardHome'
@@ -40,6 +41,7 @@ export default function App() {
         <Route path="contact" element={<Contact />} />
         <Route path="privacy" element={<Privacy />} />
         <Route path="terms" element={<Terms />} />
+        <Route path="updates" element={<Updates />} />
         <Route path="nook" element={<Nook />} />
         <Route path="nook/appeal" element={<NookAppeal />} />
         <Route path="nook/privacy" element={<NookPrivacy />} />
