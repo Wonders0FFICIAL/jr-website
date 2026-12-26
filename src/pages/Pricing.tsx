@@ -10,7 +10,7 @@ export function Pricing() {
   return (
     <>
       <section className="page-head">
-        <div className="container">
+        <div className="container narrow">
           <h1>No prices yet, and that is on purpose.</h1>
           <p className="lead">
             Nothing from JR. is for sale yet, so we are not going to guess. Each product's pricing will be

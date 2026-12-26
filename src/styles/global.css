@@ -214,6 +214,16 @@ img { display: block; max-width: 100%; }
 .principle h3 { font-size: 1.5rem; }
 .principle p { max-width: 52ch; color: var(--muted); }
 
+/* ---------- Heading beside a principles list ---------- */
+.principles-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: start;
+}
+.principles-layout h2 { font-size: clamp(2rem, 4.2vw, 3.2rem); }
+.principles-layout .principle { grid-template-columns: 1fr; gap: 8px; }
+
 /* ---------- Page header for inner pages ---------- */
 .page-head { padding: clamp(56px, 8vw, 104px) 0 clamp(28px, 4vw, 48px); }
 .page-head h1 { max-width: 16ch; margin-bottom: 22px; font-size: clamp(2.6rem, 6vw, 4.8rem); }
@@ -225,4 +235,5 @@ img { display: block; max-width: 100%; }
 @media (max-width: 900px) {
   .audience-grid { grid-template-columns: 1fr; gap: 36px; }
   .principle { grid-template-columns: 1fr; gap: 10px; }
+  .principles-layout { grid-template-columns: 1fr; }
 }

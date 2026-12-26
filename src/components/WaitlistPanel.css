@@ -1,0 +1,22 @@
+.cta { padding: clamp(48px, 7vw, 96px) 0; }
+.cta__panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(28px, 6vw, 88px);
+  align-items: center;
+  padding: clamp(28px, 5vw, 64px);
+  border: 1px solid var(--brand-line);
+  border-radius: var(--radius-lg);
+  background: #1a0f33;
+}
+.cta__marks { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+.cta h2 { max-width: 16ch; margin-bottom: 14px; font-size: clamp(2rem, 4.4vw, 3.4rem); }
+.cta__copy p { max-width: 42ch; color: #c9bde6; }
+.cta .btn-primary { background: var(--brand); color: #fff; }
+.cta .btn-primary:hover:not(:disabled) { background: #9d5cff; }
+.cta .field input { height: 100%; background: #0f081f; border-color: #4a3585; color: var(--text); }
+.cta .field input::placeholder { color: #8a7bb0; }
+
+@media (max-width: 900px) {
+  .cta__panel { grid-template-columns: 1fr; }
+}

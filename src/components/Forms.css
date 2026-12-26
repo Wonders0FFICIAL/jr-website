@@ -66,10 +66,11 @@
 .choice input:focus-visible + span { outline: 2px solid var(--brand-soft); outline-offset: 2px; }
 
 .form__error { min-height: 1.4em; margin: -6px 0 0; font-size: 0.95rem; color: #ff8da1; }
-.form--inline .form__error { margin: 4px 0 0; }
+.form--inline .form__error { min-height: 0; margin: 0; }
+.form--inline .form__error:not(:empty) { margin-top: 4px; }
 
 /* Inline variant: email field and button on one row. */
-.form--inline { gap: 8px; max-width: 540px; }
+.form--inline { gap: 0; width: 100%; max-width: 540px; }
 .form__row { display: flex; gap: 12px; align-items: flex-end; }
 .form__row .field { flex: 1; }
 .form--inline .form__row { align-items: stretch; }
