@@ -9,7 +9,7 @@
 
 .footer__brand p { max-width: 34ch; margin: 16px 0 22px; color: var(--muted); }
 
-.footer__social { display: flex; gap: 10px; }
+.footer__social { display: flex; flex-wrap: wrap; gap: 10px; }
 .footer__social a {
   display: grid;
   place-items: center;
