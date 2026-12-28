@@ -45,3 +45,7 @@
   .hshow__list { height: auto; }
   .hshow__row { padding: 14px 0 14px 18px; }
 }
+
+@media (max-width: 360px) {
+  .hshow__row .hshow__cat { display: none; }
+}

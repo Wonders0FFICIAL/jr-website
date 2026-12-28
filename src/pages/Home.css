@@ -11,12 +11,16 @@
   align-items: end;
   margin-bottom: clamp(48px, 7vw, 88px);
 }
-.hero h1 { font-size: clamp(3.2rem, 8.4vw, 7.4rem); line-height: 0.98; letter-spacing: -0.045em; }
+.hero h1 { font-size: clamp(2.6rem, 7vw, 6.2rem); line-height: 0.98; letter-spacing: -0.045em; }
 .hero__actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 440px; margin-top: 28px; }
 .hero__note { margin-top: 36px; font-size: 0.9rem; color: var(--dim); }
 
 @media (max-width: 480px) {
   .hero__actions { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 360px) {
+  .hero h1 { font-size: 2.2rem; }
 }
 
 @media (max-width: 900px) {

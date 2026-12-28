@@ -1,5 +1,5 @@
 export const SITE_URL = 'https://jrofficial.org'
-export const SITE_TAGLINE = 'We make our own software'
+export const SITE_TAGLINE = 'Software, made with purpose'
 
 export type SeoEntry = { title: string | null; description: string }
 

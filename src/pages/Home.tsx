@@ -17,7 +17,7 @@ export function Home() {
       <section className="hero" style={{ '--hero': PRODUCTS[index].accent } as CSSProperties}>
         <div className="container">
           <div className="hero__top">
-            <h1>We make our own software<span className="hero__dot">.</span></h1>
+            <h1>Software, made<br />with purpose<span className="hero__dot">.</span></h1>
             <div className="hero__side">
               <p className="lead">
                 JR. builds software for developers, businesses and everyday people. Five tools are in
