@@ -49,6 +49,7 @@ export function Footer() {
           <ul>
             <li><Link to="/privacy">Privacy</Link></li>
             <li><Link to="/terms">Terms</Link></li>
+            <li><Link to="/brand-kit">Brand kit</Link></li>
             <li>
               <a href={DONATE.href} target="_blank" rel="noopener noreferrer">
                 {DONATE.label}

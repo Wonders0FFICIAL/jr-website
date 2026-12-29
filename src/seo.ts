@@ -36,6 +36,10 @@ export const SEO = {
     title: 'Updates',
     description: 'Short notes on what JR. is building, newest first.',
   },
+  '/brand-kit': {
+    title: 'Brand kit',
+    description: 'Download the JR. and product logos, and see our colours, fonts and rules for using them.',
+  },
   '/privacy': {
     title: 'Privacy policy',
     description: 'What personal information JR. collects through this website, why, and the choices you have.',
