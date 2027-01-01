@@ -5,7 +5,7 @@
   align-items: start;
 }
 
-.hshow__list { display: flex; flex-direction: column; height: 400px; }
+.hshow__list { display: flex; flex-direction: column; height: 500px; }
 
 .hshow__row {
   flex: 1;
