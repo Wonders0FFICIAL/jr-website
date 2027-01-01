@@ -34,7 +34,7 @@ export function Home() {
             </div>
           </div>
           <HeroShowcase index={index} onSelect={setIndex} />
-          <p className="hero__note">Click around inside the window. Screens are concepts, not final designs.</p>
+          <p className="hero__note">Type, click and break things. These are previews, not the finished products.</p>
         </div>
       </section>
 
